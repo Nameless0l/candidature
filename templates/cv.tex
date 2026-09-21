@@ -1,0 +1,66 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[left=1cm,right=1cm,top=.5cm,bottom=0cm]{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fontawesome5}
+\usepackage{lmodern}
+\usepackage[normalem]{ulem}
+
+\definecolor{primary}{RGB}{35, 55, 123}
+\definecolor{secondary}{RGB}{80, 80, 80}
+
+\hypersetup{colorlinks=true, linkcolor=primary, filecolor=primary, urlcolor=primary}
+
+\titleformat{\section}{\large\bfseries\color{primary}\uppercase}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{8pt}{5pt}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{[PRENOM NOM]}} \\ \vspace{4pt}
+    \textbf{\large [TITRE DU POSTE VISE]} \\
+    \textit{\small [DISPONIBILITE]} \\ \vspace{4pt}
+    \small
+    \faMapMarker\ [VILLE] \quad
+    \faPhone\ [TELEPHONE] \quad
+    \faEnvelope\ \href{mailto:[EMAIL]}{[EMAIL]} \\ \vspace{2pt}
+    \faLinkedin\ \href{[URL LINKEDIN]}{[LINKEDIN AFFICHE]} \quad
+    \faGithub\ \href{[URL GITHUB]}{[GITHUB AFFICHE]}
+\end{center}
+
+\vspace{-6pt}
+
+\noindent\small{[ACCROCHE CIBLEE SUR L'OFFRE, 2 A 3 LIGNES]}
+
+\section{Formation}
+\begin{itemize}[leftmargin=*, label=\tiny$\bullet$, nosep]
+    \item \textbf{[ECOLE]} \hfill \textit{[ANNEES]} \\
+    \small{[INTITULE DU DIPLOME ET SPECIALITE]}
+\end{itemize}
+
+\section{Compétences Techniques}
+\begin{itemize}[leftmargin=*, nosep, label=\tiny$\bullet$]
+    \item \small{\textbf{[CATEGORIE 1] :} [Compétences]}
+    \item \small{\textbf{[CATEGORIE 2] :} [Compétences]}
+\end{itemize}
+
+\section{Expériences et Projets}
+\begin{itemize}[leftmargin=*, label={-}]
+
+\item \textbf{[TITRE DU POSTE OU DU PROJET]} \hfill \textit{[DATES]} \\
+\textit{[Entreprise ou contexte]} \hfill \textit{[Technologies cles]}
+\vspace{-2pt}
+    \begin{itemize}[leftmargin=0.4cm, nosep, label=\tiny$\bullet$]
+        \item \small{[Action, puis resultat concret]}
+        \item \small{[Action, puis resultat concret]}
+    \end{itemize}
+\vspace{3pt}
+
+\end{itemize}
+
+\end{document}
