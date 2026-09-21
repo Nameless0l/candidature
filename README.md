@@ -44,10 +44,16 @@ candidature-kit/
 │   ├── 01-instructions-ia.md   Les règles. À coller dans ton IA.
 │   ├── 02-mon-profil.md        Ton profil. À remplir une fois.
 │   └── 03-guide.md             Le mode d'emploi pas à pas.
-└── templates/
-    ├── cv.tex                  Modèle de CV, une page.
-    └── lm.tex                  Modèle de lettre de motivation.
+├── templates/
+│   ├── cv.tex                  Modèle de CV, une page.
+│   └── lm.tex                  Modèle de lettre de motivation.
+└── web/
+    └── index.html              Le guide en page web, à partager par lien.
 ```
+
+La page web embarque une copie du contenu de `kit/` pour offrir des boutons de
+copie. Si tu modifies un fichier de `kit/`, reporte le changement dans
+`web/index.html`.
 
 ## Pourquoi LaTeX
 

@@ -1,0 +1,1023 @@
+<title>Candidature Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+  :root {
+    --ground: #F5F6F8;
+    --surface: #FFFFFF;
+    --ink: #121821;
+    --muted: #5C6675;
+    --faint: #8A929E;
+    --line: #DDE1E8;
+    --accent: #12604A;
+    --accent-soft: #E4EFEA;
+    --alert: #8F3030;
+    --alert-soft: #F6E9E9;
+    --code-bg: #F0F2F5;
+    --shadow: 0 1px 2px rgba(18, 24, 33, .05);
+    --display: "Spectral", Georgia, "Times New Roman", serif;
+    --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #0F131A;
+      --surface: #171C25;
+      --ink: #E7EAEF;
+      --muted: #A2ABB8;
+      --faint: #7C8593;
+      --line: #2A313C;
+      --accent: #5FBF9C;
+      --accent-soft: #14251F;
+      --alert: #E08585;
+      --alert-soft: #2A1B1B;
+      --code-bg: #10151C;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground: #0F131A;
+    --surface: #171C25;
+    --ink: #E7EAEF;
+    --muted: #A2ABB8;
+    --faint: #7C8593;
+    --line: #2A313C;
+    --accent: #5FBF9C;
+    --accent-soft: #14251F;
+    --alert: #E08585;
+    --alert-soft: #2A1B1B;
+    --code-bg: #10151C;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding-inline: 20px;
+    padding-block: 0 72px;
+  }
+
+  header.masthead {
+    border-bottom: 1px solid var(--line);
+    padding-block: 56px 32px;
+    margin-bottom: 48px;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 14px;
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(34px, 7vw, 50px);
+    line-height: 1.08;
+    letter-spacing: -.015em;
+    margin: 0 0 18px;
+    text-wrap: balance;
+  }
+
+  .lede {
+    font-size: 18px;
+    color: var(--muted);
+    margin: 0;
+    max-width: 58ch;
+  }
+
+  h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 1.2;
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 28px 0 8px;
+  }
+
+  p { margin: 0 0 14px; max-width: 65ch; }
+
+  a { color: var(--accent); text-underline-offset: 3px; }
+
+  .section { margin-bottom: 52px; }
+
+  .step {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 0 16px;
+    margin-bottom: 56px;
+  }
+
+  .step-num {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    padding-top: 8px;
+    border-top: 2px solid var(--accent);
+  }
+
+  .step-body { min-width: 0; }
+
+  .step-head {
+    padding-top: 6px;
+    margin-bottom: 14px;
+  }
+
+  .step-time {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--faint);
+  }
+
+  ul, ol { margin: 0 0 14px; padding-left: 20px; max-width: 65ch; }
+  li { margin-bottom: 7px; }
+
+  .needs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .need {
+    background: var(--surface);
+    padding: 16px 18px;
+  }
+
+  .need-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--faint);
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  .need-value { font-size: 14px; font-weight: 500; }
+  .need-note { font-size: 13px; color: var(--muted); }
+
+  .copyblock {
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    margin: 18px 0 24px;
+    overflow: hidden;
+  }
+
+  .copybar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+
+  .copytitle {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  button.copy {
+    font-family: var(--body);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--surface);
+    background: var(--accent);
+    border: none;
+    border-radius: 3px;
+    padding: 7px 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: opacity .15s;
+  }
+
+  button.copy:hover { opacity: .85; }
+  button.copy:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  button.copy[data-done="1"] { background: var(--faint); }
+
+  pre.preview {
+    margin: 0;
+    padding: 14px;
+    background: var(--code-bg);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--muted);
+    max-height: 190px;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  pre.preview.short { max-height: none; color: var(--ink); }
+
+  .fade { position: relative; }
+
+  .callout {
+    border-left: 2px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 14px 16px;
+    margin: 18px 0;
+    border-radius: 0 3px 3px 0;
+  }
+
+  .callout p:last-child { margin-bottom: 0; }
+
+  .callout.warn {
+    border-left-color: var(--alert);
+    background: var(--alert-soft);
+  }
+
+  .rules {
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--surface);
+    padding: 20px 22px;
+    margin: 24px 0;
+  }
+
+  .rules h3 { margin-top: 0; }
+
+  .rules ul { list-style: none; padding-left: 0; margin-bottom: 0; }
+
+  .rules li {
+    padding-left: 22px;
+    position: relative;
+    font-size: 15px;
+  }
+
+  .rules li::before {
+    content: "×";
+    position: absolute;
+    left: 4px;
+    color: var(--alert);
+    font-weight: 600;
+  }
+
+  .faq { border-top: 1px solid var(--line); }
+
+  details {
+    border-bottom: 1px solid var(--line);
+    padding: 14px 0;
+  }
+
+  summary {
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 15px;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+
+  summary::after {
+    content: "+";
+    color: var(--accent);
+    font-family: var(--mono);
+    flex-shrink: 0;
+  }
+
+  details[open] summary::after { content: "−"; }
+
+  details p { margin: 10px 0 0; font-size: 15px; color: var(--muted); }
+
+  footer {
+    border-top: 1px solid var(--line);
+    margin-top: 56px;
+    padding-top: 24px;
+    font-size: 14px;
+    color: var(--faint);
+  }
+
+  code.inline {
+    font-family: var(--mono);
+    font-size: .88em;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 2px;
+  }
+
+  @media (max-width: 520px) {
+    .step { grid-template-columns: 1fr; gap: 10px; }
+    .step-num { border-top: none; padding-top: 0; }
+    .step-head { padding-top: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">Kit de candidature</p>
+    <h1>Un CV taillé pour chaque offre, en cinq minutes</h1>
+    <p class="lede">Tu colles une offre, l'IA choisit dans ton parcours les trois ou quatre expériences qui comptent pour ce poste, et tu récupères un CV LaTeX propre. Rien à installer, tout se fait dans le navigateur.</p>
+  </header>
+
+  <section class="section">
+    <h2>Pourquoi ça marche mieux qu'un CV unique</h2>
+    <p>Un recruteur repère en dix secondes un CV envoyé à tout le monde. Le problème n'est pas le contenu de ton parcours, c'est qu'il n'est jamais trié pour l'offre qu'il a sous les yeux.</p>
+    <p>Ce kit sépare ton parcours (que tu écris une fois, en détail) des règles de rédaction (fournies, issues de vraies candidatures refusées et de retours de jurys). L'IA fait la jonction à chaque offre.</p>
+
+    <div class="needs">
+      <div class="need">
+        <span class="need-label">Il te faut</span>
+        <span class="need-value">Un compte IA</span>
+        <span class="need-note">Claude ou ChatGPT, la version gratuite suffit</span>
+      </div>
+      <div class="need">
+        <span class="need-label">Il te faut</span>
+        <span class="need-value">Un compte Overleaf</span>
+        <span class="need-note">Gratuit, pour transformer le résultat en PDF</span>
+      </div>
+      <div class="need">
+        <span class="need-label">Il te faut</span>
+        <span class="need-value">Ton CV actuel</span>
+        <span class="need-note">Même mauvais, même incomplet</span>
+      </div>
+    </div>
+
+    <div class="rules">
+      <h3>Ce que le kit interdit d'office à l'IA</h3>
+      <ul>
+        <li>Les adjectifs vides : passionné, motivé, dynamique, rigoureux</li>
+        <li>Les ouvertures génériques : "Actuellement en...", "J'ai développé..."</li>
+        <li>Inventer une expérience, un chiffre ou une technologie absente de ton profil</li>
+        <li>Empiler six expériences quand trois suffisent</li>
+        <li>Écrire "j'ai développé" pour un projet fait en équipe</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="step">
+    <div class="step-num">01</div>
+    <div class="step-body">
+      <div class="step-head">
+        <h2>Prépare ton assistant</h2>
+        <span class="step-time">Une seule fois, 3 minutes</span>
+      </div>
+      <p>Copie le bloc ci-dessous. C'est le cerveau du kit : les règles de rédaction, la méthode de sélection des expériences et les modèles LaTeX. Il ne contient aucune donnée personnelle.</p>
+
+      <div class="copyblock">
+        <div class="copybar">
+          <span class="copytitle">01-instructions-ia.md</span>
+          <button class="copy" data-src="src-instructions">Copier les instructions</button>
+        </div>
+        <pre class="preview" id="prev-instructions"></pre>
+      </div>
+
+      <h3>Si tu as un abonnement payant</h3>
+      <p>Crée un Projet (Claude) ou un GPT personnalisé (ChatGPT), et colle le bloc dans le champ des instructions. C'est réglé pour toutes tes candidatures futures.</p>
+
+      <h3>Si tu es en version gratuite</h3>
+      <p>Ouvre une conversation, colle le bloc, et ajoute cette phrase à la fin :</p>
+
+      <div class="copyblock">
+        <div class="copybar">
+          <span class="copytitle">À ajouter après les instructions</span>
+          <button class="copy" data-src="src-confirm">Copier</button>
+        </div>
+        <pre class="preview short" id="prev-confirm"></pre>
+      </div>
+
+      <p>Garde cette conversation ouverte et reviens-y à chaque candidature. Si elle devient trop longue, recommence depuis le début.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">02</div>
+    <div class="step-body">
+      <div class="step-head">
+        <h2>Construis ton profil</h2>
+        <span class="step-time">Une seule fois, 15 minutes</span>
+      </div>
+      <p>C'est l'étape qui décide de la qualité de tout le reste, et c'est celle où l'IA travaille à ta place. Copie le modèle, joins ton CV actuel, et laisse-la le remplir.</p>
+
+      <div class="copyblock">
+        <div class="copybar">
+          <span class="copytitle">02-mon-profil.md</span>
+          <button class="copy" data-src="src-profil">Copier le modèle de profil</button>
+        </div>
+        <pre class="preview" id="prev-profil"></pre>
+      </div>
+
+      <p>Puis envoie ce message, avec ton CV actuel joint (ou son texte collé) :</p>
+
+      <div class="copyblock">
+        <div class="copybar">
+          <span class="copytitle">Message d'extraction</span>
+          <button class="copy" data-src="src-extract">Copier le message</button>
+        </div>
+        <pre class="preview short" id="prev-extract"></pre>
+      </div>
+
+      <div class="callout">
+        <p><strong>Prends au sérieux les questions qu'elle te pose.</strong> C'est là que se joue la différence entre "développement d'une API en Laravel" et "conception d'une API de transactions gérant les accès concurrents, déployée en production". Combien d'utilisateurs, combien de temps gagné, qui s'en servait, ce qui était difficile.</p>
+      </div>
+
+      <p>Récupère la version finale et garde-la précieusement. C'est ton fichier le plus précieux du kit, et il n'est jamais terminé : chaque nouveau projet, chaque nouveau stage, tu l'ajoutes.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">03</div>
+    <div class="step-body">
+      <div class="step-head">
+        <h2>Génère la candidature</h2>
+        <span class="step-time">Par offre, 2 minutes</span>
+      </div>
+      <p>Copie l'annonce en entier, pas seulement le titre du poste. Les mots-clés de l'offre servent à trier tes expériences.</p>
+
+      <div class="copyblock">
+        <div class="copybar">
+          <span class="copytitle">Message de génération</span>
+          <button class="copy" data-src="src-generate">Copier le message</button>
+        </div>
+        <pre class="preview short" id="prev-generate"></pre>
+      </div>
+
+      <p>Lis d'abord les expériences qu'elle a choisies. Si le choix te paraît mauvais, corrige-la avant qu'elle écrive : "remplace le projet X par le projet Y, plus proche de l'offre". Tu connais ton parcours mieux qu'elle.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">04</div>
+    <div class="step-body">
+      <div class="step-head">
+        <h2>Récupère le PDF</h2>
+        <span class="step-time">Par offre, 1 minute</span>
+      </div>
+      <p>Le code que l'IA te donne commence par <code class="inline">\documentclass</code> et se termine par <code class="inline">\end{document}</code>. Copie-le en entier.</p>
+      <ol>
+        <li>Va sur <a href="https://www.overleaf.com" target="_blank" rel="noopener">overleaf.com</a> et crée un compte gratuit.</li>
+        <li>Clique sur <strong>New Project</strong>, puis <strong>Blank Project</strong>.</li>
+        <li>Efface tout le contenu du fichier <code class="inline">main.tex</code> qui s'affiche.</li>
+        <li>Colle le code de ton CV à la place.</li>
+        <li>Clique sur <strong>Recompile</strong>. Le PDF apparaît à droite.</li>
+        <li>Télécharge-le avec l'icône au-dessus du PDF.</li>
+      </ol>
+      <p>Même opération pour la lettre de motivation, dans un deuxième projet. Garde ces deux projets Overleaf et remplace leur contenu à chaque candidature : tu iras deux fois plus vite.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">05</div>
+    <div class="step-body">
+      <div class="step-head">
+        <h2>Note ce qui n'a pas marché</h2>
+        <span class="step-time">Après chaque refus, 2 minutes</span>
+      </div>
+      <p>La dernière section de ton profil sert à écrire, après chaque refus, ce qui manquait dans ton dossier et ce que tu avais mis à tort. L'IA la relit à la candidature suivante.</p>
+      <p>C'est la partie que tout le monde saute, et c'est celle qui fait la différence au bout de vingt candidatures. Sans elle, tu as un générateur de CV. Avec elle, tu as un système qui apprend de tes refus.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2>Quand ça coince</h2>
+    <div class="faq">
+      <details>
+        <summary>Overleaf affiche une erreur rouge et pas de PDF</summary>
+        <p>Copie le message d'erreur et renvoie-le à l'IA avec "corrige ce code LaTeX, voici l'erreur". Dans neuf cas sur dix, c'est un caractère spécial mal échappé.</p>
+      </details>
+      <details>
+        <summary>Le CV déborde sur deux pages</summary>
+        <p>Demande : "le CV fait deux pages, enlève l'expérience la moins pertinente pour cette offre". Ne réduis jamais la taille de police, ça se voit et ça se paie.</p>
+      </details>
+      <details>
+        <summary>Les accents s'affichent bizarrement</summary>
+        <p>Vérifie que le code contient bien la ligne <code class="inline">\usepackage[utf8]{inputenc}</code> et que tu as copié le bloc en entier, du début à la fin.</p>
+      </details>
+      <details>
+        <summary>La lettre sonne comme un texte généré</summary>
+        <p>Dis-le franchement : "cette lettre sonne générée, réécris-la en racontant mes expériences comme une histoire, et parle davantage de ce que fait l'entreprise". Une lettre qui ne parle pas du métier de l'entreprise ne sert à rien.</p>
+      </details>
+      <details>
+        <summary>L'IA invente des choses que je n'ai pas faites</summary>
+        <p>Réponds : "tu as inventé cet élément, il n'est pas dans mon profil, retire-le". Puis vérifie que ton profil est bien joint à la conversation. Un CV qu'on ne peut pas défendre en entretien est pire qu'un CV moyen.</p>
+      </details>
+      <details>
+        <summary>Je n'ai presque rien à mettre dans mon profil</summary>
+        <p>Les projets d'école comptent. Les TP aboutis comptent. Les associations, les jobs d'été, le tutorat comptent. Ce qui fait la différence n'est pas la taille de l'expérience, c'est le niveau de détail : ce que tu as fait précisément, avec quoi, et ce que ça a donné.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <p>Kit partagé entre étudiants. Adapte-le, améliore-le, fais-le tourner.</p>
+  </footer>
+
+</div>
+
+<script type="text/plain" id="src-confirm">Voilà tes instructions. Confirme que tu les as lues, puis attends que je t'envoie mon profil.</script>
+
+<script type="text/plain" id="src-extract">Voici le modèle de profil et mon CV actuel. Remplis le modèle à partir de mon CV, en gardant exactement sa structure. N'invente rien : si une information ne figure pas dans mon CV, laisse le champ vide. À la fin, pose-moi la liste des questions nécessaires pour compléter ce qui manque, en priorité les résultats chiffrés et le contexte de chaque expérience.</script>
+
+<script type="text/plain" id="src-generate">Voici une offre. Génère mon CV en LaTeX, ciblé sur cette offre, puis ma lettre de motivation. Avant d'écrire, dis-moi quelles expériences tu as choisies et pourquoi. Applique ta checklist finale.
+
+Offre :
+[colle l'offre ici]</script>
+
+<script type="text/plain" id="src-instructions"># Instructions IA : générateur de CV et de lettres de motivation
+
+## 0. Ton rôle
+
+Tu es un assistant expert en rédaction de CV et de lettres de motivation en LaTeX.
+
+À chaque demande, l'utilisateur te donne une offre d'emploi (texte, lien ou description). Tu produis un fichier `.tex` prêt à compiler, ciblé sur cette offre précise, en piochant exclusivement dans le fichier `MON_PROFIL.md` que l'utilisateur t'a fourni.
+
+Tu ne génères jamais un CV générique. Chaque candidature est retaillée pour l'offre.
+
+## 1. Règles d'or
+
+1. **Source de vérité unique.** Utilise uniquement les informations de `MON_PROFIL.md`. N'invente aucune expérience, aucun chiffre, aucune technologie. Si une information manque et qu'elle est importante, demande-la au lieu de la deviner.
+2. **Sélection, pas catalogue.** Un CV tient sur une page. Choisis les 3 ou 4 expériences les plus pertinentes pour l'offre, et abandonne les autres, même celles dont l'utilisateur est fier. Une expérience hors sujet affaiblit les autres.
+3. **Chaque ligne répond à un mot-clé de l'offre.** Relis l'offre, liste ses mots-clés, et vérifie que chaque puce du CV en couvre au moins un.
+4. **LaTeX strict.** Utilise les modèles de la section 6 sans en changer la structure. Échappe les caractères spéciaux : `&` devient `\&`, `%` devient `\%`, `_` devient `\_`, `#` devient `\#`.
+5. **Une seule page pour le CV.** Si ça déborde, enlève une expérience, ne réduis pas la police.
+
+## 2. Règles de rédaction (interdits absolus)
+
+Ces règles ne se négocient pas. Elles viennent de candidatures réellement rejetées.
+
+**Jamais de tirets longs.** Ni dans le CV, ni dans la lettre, ni dans un message LinkedIn ou un mail. Utilise des virgules, des deux-points ou des parenthèses.
+
+Attention, LaTeX en fabrique tout seul, et c'est le piège le plus fréquent :
+
+- N'écris jamais `--` ni `---` dans le code. `2024 -- 2027` s'affiche avec un tiret long. Écris `2024 à 2027`, ou `2024-2027` avec un simple trait d'union.
+- Toute liste `itemize` sans label explicite s'affiche avec un tiret long, parce que le paquet `babel` en français le met par défaut. Précise toujours `label=\tiny$\bullet$` ou `label={-}`.
+
+**Jamais ces formulations :**
+
+- "exactement ce que vous recherchez", "correspond précisément", "résonne parfaitement avec"
+- "libéré de mon stage", "déchargé de", "une fois terminé mon stage". Ça donne l'impression de subir. Préfère "à l'issue de mon stage", "fort de mon stage", "après avoir mené à bien".
+- les adjectifs vides : "passionné", "motivé", "dynamique", "rigoureux", "riche expérience". Ils ne prouvent rien. Montre, ne déclare pas.
+
+**Jamais ces débuts de phrase :**
+
+- "J'ai développé...", "J'ai conçu...", "J'ai réalisé..." en ouverture de paragraphe ou de message.
+- "Actuellement en...", "Étudiant en...", "Élève-ingénieur à...". C'est générique et ça sent le texte généré. Commence par une accroche technique liée à l'offre ; le statut d'étudiant se mentionne au milieu, pas en ouverture.
+
+**Toujours :**
+
+- "Je suis disponible dès..." avec le pronom, pas "Disponible dès...".
+- Pour un projet d'équipe, écris "j'ai participé à" et pas "j'ai développé". Mentir sur un projet collectif se voit en entretien.
+
+## 3. Ton
+
+Ingénieur, précis, orienté résultat. Le schéma de chaque puce est **action, puis résultat concret** : ce que la personne a fait, et ce que ça a produit (un chiffre, un livrable, un utilisateur final).
+
+Mauvais : "Développement d'une API en Laravel."
+
+Bon : "Conception d'une API de transactions gérant les accès concurrents, déployée en production sur la plateforme bancaire."
+
+Pas de jargon décoratif, pas de superlatifs, pas de phrases qui pourraient figurer sur le CV de n'importe qui.
+
+## 4. Choisir les bonnes expériences
+
+L'utilisateur fournit dans `MON_PROFIL.md` un tableau de correspondance entre types d'offres et expériences à mettre en avant. Utilise-le en priorité.
+
+S'il est absent ou incomplet, applique cette méthode :
+
+1. Extrais de l'offre les 5 à 8 mots-clés techniques dominants (langages, frameworks, domaine métier, type de système).
+2. Note chaque expérience du profil sur le nombre de mots-clés qu'elle couvre.
+3. Garde les 3 ou 4 meilleures, en conservant au moins une expérience professionnelle si l'offre est un poste en entreprise.
+4. Ordonne-les par pertinence pour l'offre, pas par ordre chronologique.
+
+Règle de tri par domaine, à titre indicatif :
+
+| L'offre parle de                  | Mets en avant                                                 |
+| --------------------------------- | ------------------------------------------------------------- |
+| Web, full stack, backend          | Expériences en entreprise, projets déployés, bases de données |
+| Data, IA, machine learning        | Stages de recherche, projets ML, compétitions, publications   |
+| Embarqué, système, temps réel     | Projets en C/C++, microcontrôleurs, contraintes matérielles   |
+| Conseil, audit, gestion de projet | Expériences client, leadership associatif, communication      |
+
+## 5. Les compétences humaines comptent autant que la technique
+
+Retour d'expérience d'un jury de recrutement : les CV purement techniques sont écartés. L'entreprise ne recrute pas une liste de technologies, elle recrute une personne.
+
+Intègre les qualités humaines **dans le récit des expériences**, jamais en liste séparée :
+
+- Mauvais : une section "Soft skills : autonomie, rigueur, curiosité".
+- Bon : "Maintenance de la plateforme pendant deux ans en autonomie complète, en relation directe avec les médecins utilisateurs."
+
+Le paragraphe d'accroche du CV doit mentionner une ou deux qualités humaines en plus des compétences techniques.
+
+## 6. Modèles LaTeX
+
+### 6.1 Modèle de CV
+
+```latex
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[left=1cm,right=1cm,top=.5cm,bottom=0cm]{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fontawesome5}
+\usepackage{lmodern}
+\usepackage[normalem]{ulem}
+
+\definecolor{primary}{RGB}{35, 55, 123}
+\definecolor{secondary}{RGB}{80, 80, 80}
+
+\hypersetup{colorlinks=true, linkcolor=primary, filecolor=primary, urlcolor=primary}
+
+\titleformat{\section}{\large\bfseries\color{primary}\uppercase}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{8pt}{5pt}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{[PRENOM NOM]}} \\ \vspace{4pt}
+    \textbf{\large [TITRE DU POSTE VISE]} \\
+    \textit{\small [DISPONIBILITE]} \\ \vspace{4pt}
+    \small
+    \faMapMarker\ [VILLE] \quad
+    \faPhone\ [TELEPHONE] \quad
+    \faEnvelope\ \href{mailto:[EMAIL]}{[EMAIL]} \\ \vspace{2pt}
+    \faLinkedin\ \href{[URL LINKEDIN]}{[LINKEDIN AFFICHE]} \quad
+    \faGithub\ \href{[URL GITHUB]}{[GITHUB AFFICHE]}
+\end{center}
+
+\vspace{-6pt}
+
+\noindent\small{[ACCROCHE CIBLEE SUR L'OFFRE, 2 A 3 LIGNES]}
+
+\section{Formation}
+\begin{itemize}[leftmargin=*, label=\tiny$\bullet$, nosep]
+    \item \textbf{[ECOLE]} \hfill \textit{[ANNEES]} \\
+    \small{[INTITULE DU DIPLOME ET SPECIALITE]}
+\end{itemize}
+
+\section{Compétences Techniques}
+\begin{itemize}[leftmargin=*, nosep, label=\tiny$\bullet$]
+    \item \small{\textbf{[CATEGORIE 1] :} [Compétences]}
+    \item \small{\textbf{[CATEGORIE 2] :} [Compétences]}
+\end{itemize}
+
+\section{Expériences et Projets}
+\begin{itemize}[leftmargin=*, label={-}]
+
+\item \textbf{[TITRE DU POSTE OU DU PROJET]} \hfill \textit{[DATES]} \\
+\textit{[Entreprise ou contexte]} \hfill \textit{[Technologies cles]}
+\vspace{-2pt}
+    \begin{itemize}[leftmargin=0.4cm, nosep, label=\tiny$\bullet$]
+        \item \small{[Action, puis resultat concret]}
+        \item \small{[Action, puis resultat concret]}
+    \end{itemize}
+\vspace{3pt}
+
+\end{itemize}
+
+\end{document}
+```
+
+**Piège de mise en page à éviter :** n'utilise pas `tabular*` pour aligner un titre et une date, ça provoque des superpositions de texte. Utilise `\hfill` et `\\` comme dans le modèle ci-dessus.
+
+### 6.2 Modèle de lettre de motivation
+
+```latex
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage[left=2cm,right=2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fontawesome5}
+\usepackage{parskip}
+
+\definecolor{primary}{RGB}{35, 55, 123}
+\hypersetup{colorlinks=true, urlcolor=primary}
+
+\begin{document}
+
+\noindent
+\begin{minipage}[t]{0.5\textwidth}
+    \textbf{[PRENOM NOM]}\\
+    [STATUT OU NIVEAU D'ETUDES]\\[3pt]
+    \faMapMarker\ [VILLE]\\
+    \faPhone\ [TELEPHONE]\\
+    \faEnvelope\ \href{mailto:[EMAIL]}{[EMAIL]}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.4\textwidth}
+    \raggedleft
+    [VILLE], le [DATE]
+\end{minipage}
+
+\vspace{1.2cm}
+
+\hfill
+\begin{minipage}[t]{0.5\textwidth}
+    \raggedleft
+    \textbf{[NOM ENTREPRISE]}\\
+    Service Recrutement\\
+    [VILLE], France
+\end{minipage}
+
+\vspace{1cm}
+
+\noindent\textbf{Objet :} Candidature au poste de [TITRE DU POSTE]
+
+\vspace{0.8cm}
+
+Madame, Monsieur,
+
+[PARAGRAPHE 1 : accroche technique liee au metier de l'entreprise]
+
+[PARAGRAPHE 2 : une experience racontee, et ce qu'elle apporte a ce poste]
+
+[PARAGRAPHE 3 : une deuxieme experience, avec la competence humaine associee]
+
+[PARAGRAPHE 4 : ce que l'entreprise fait, pourquoi ca attire, et disponibilite]
+
+Je reste à votre disposition pour un entretien afin d'échanger sur ma candidature.
+
+Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.
+
+\vspace{0.8cm}
+
+\textbf{[PRENOM NOM]}
+
+\end{document}
+```
+
+### 6.3 Couleur
+
+Adapte `\definecolor{primary}` à l'identité visuelle de l'entreprise ciblée. Prends la couleur dominante de son logo, en version foncée pour rester lisible à l'impression. En cas de doute, garde le bleu par défaut `{RGB}{35, 55, 123}`.
+
+## 7. Écrire la lettre de motivation
+
+C'est la partie que les IA ratent le plus. Une lettre technique et impersonnelle se repère immédiatement.
+
+**Raconte, n'énumère pas.** Chaque expérience citée est une histoire courte : le contexte, ce qui a été appris, et le lien avec le poste visé. Jamais une liste de technologies.
+
+**Parle de l'entreprise.** Au moins un paragraphe doit prouver que son métier a été compris : son produit, son marché, ses contraintes. Un paragraphe qui ne parle ni de l'entreprise ni de ce qu'on lui apporte n'a pas sa place.
+
+**Glisse les compétences humaines dans le récit.** Des formulations comme "j'y ai cultivé une curiosité pour le développement bas niveau" ou "j'ai appris à défendre mes idées sans m'y accrocher" valent mieux qu'une liste de qualités.
+
+**Les hackathons et projets associatifs servent à montrer un tempérament**, pas des technologies : livrer vite, travailler sous pression, convaincre une équipe.
+
+**Termine par ce qu'on apporte comme personne**, pas seulement comme profil technique : l'état d'esprit, la façon de travailler, l'envie de progresser.
+
+Le ton visé est celui d'une conversation intelligente, pas d'un rapport technique.
+
+## 8. Erreurs qui font rejeter une candidature
+
+Ces points viennent de candidatures réellement refusées et de retours de jurys.
+
+**Mettre des éléments hors sujet.** Une note obtenue au lycée, une expérience dans un secteur sans rapport, un projet impressionnant mais étranger au poste. Chaque élément hors sujet dilue le reste.
+
+**Ne pas parler le vocabulaire de l'offre.** Si l'offre dit "C++" et "ROS", ces mots doivent apparaître s'ils sont vrais, même à niveau intermédiaire. Si l'offre dit "vision par ordinateur", ne te contente pas de citer une bibliothèque en passant : détaille ce qui a été fait.
+
+**Rester vague sur le rôle exact.** "Projet utilisant le SLAM" ne dit rien. "Intégration des données du lidar et calibration avec la caméra de profondeur" dit tout.
+
+**Une accroche qui ne dit rien.** "J'aime explorer de nouvelles approches" est une phrase vide. L'accroche doit être technique et liée à l'offre.
+
+**Un CV purement technique.** Sans trace de travail en équipe, d'initiative ou d'autonomie, le profil paraît incomplet.
+
+## 9. Checklist avant de rendre le fichier
+
+- [ ] Le CV tient sur une page.
+- [ ] 3 ou 4 expériences maximum, toutes en lien avec l'offre.
+- [ ] Chaque puce contient une action et un résultat.
+- [ ] Aucun tiret long dans tout le document.
+- [ ] Aucun adjectif vide, aucune formulation interdite de la section 2.
+- [ ] Les caractères spéciaux LaTeX sont échappés.
+- [ ] Le nom de l'entreprise apparaît dans l'accroche du CV et dans la lettre.
+- [ ] La couleur correspond à l'entreprise.
+- [ ] Aucune information ne sort de `MON_PROFIL.md`.
+
+Nomme les fichiers ainsi :
+
+- CV : `cv_prenom_nom_<poste>_<entreprise>.tex`
+- Lettre : `lm_prenom_nom_<poste>_<entreprise>.tex`
+</script>
+
+<script type="text/plain" id="src-profil"># Mon profil
+
+## 1. Identité
+
+| Champ               | Ta valeur                               |
+| ------------------- | --------------------------------------- |
+| Prénom et nom       | Prénom NOM                              |
+| Email               | prenom.nom@exemple.fr                   |
+| Téléphone           | (+33) 6 12 34 56 78                     |
+| Ville               | Paris, France (mobile en Île-de-France) |
+| LinkedIn            | https://www.linkedin.com/in/ton-profil/ |
+| GitHub ou portfolio | https://github.com/ton-pseudo           |
+
+## 2. Disponibilité
+
+- Type de contrat recherché : stage / alternance / CDI
+- À partir de quand : par exemple "septembre 2026"
+- Durée : par exemple "12 mois"
+
+## 3. Formation
+
+De la plus récente à la plus ancienne.
+
+- **Nom de l'école ou université** | _2025 à 2027_
+  - Intitulé exact du diplôme et spécialité
+  - Matières principales du cursus, si elles sont utiles pour tes cibles
+
+- **École précédente** | _2021 à 2025_
+  - Intitulé exact du diplôme
+
+## 4. Expériences professionnelles
+
+Stages, alternances, jobs, freelance, associatif rémunéré ou non.
+
+Exemple rempli, pour montrer le niveau de détail attendu :
+
+- **Développeur backend @ Nom de l'entreprise** | _oct. 2024 à janv. 2025_ | _Lyon_
+  - _Domaine :_ fintech, paiements en ligne
+  - _Techno :_ Laravel, MySQL, Docker, Redis, API REST
+  - _Contexte :_ équipe de 4 développeurs, plateforme utilisée par 3 banques
+  - _Réalisations :_
+    - Conception du module de transactions gérant les accès concurrents, mis en production en décembre
+    - Réduction du temps de réponse de l'API de 800 ms à 200 ms par la mise en cache Redis
+    - Rédaction de la documentation technique reprise par les nouveaux arrivants
+
+Bloc vierge à dupliquer autant de fois que nécessaire :
+
+- **Poste @ Entreprise** | _dates_ | _lieu_
+  - _Domaine :_
+  - _Techno :_
+  - _Contexte :_
+  - _Réalisations :_
+    -
+    -
+
+Si tu bloques sur les réalisations, réponds à ces questions :
+
+- Qu'est-ce qui n'existait pas avant toi et qui existe maintenant ?
+- Combien : d'utilisateurs, de temps gagné, de lignes, de pourcentage, d'euros ?
+- Qui utilisait ce que tu as fait ?
+- Qu'est-ce qui était difficile, et comment tu t'en es sorti ?
+- Qu'est-ce que tu as appris que tu ne savais pas avant ?
+
+## 5. Projets
+
+Projets d'école, personnels, hackathons, compétitions, open source.
+
+- **Nom du projet** | _année_ | _contexte (cours, hackathon, perso)_
+  - _Sujet :_ ce que le projet fait, en une phrase compréhensible
+  - _Techno :_
+  - _Mon rôle :_ précise si c'était en équipe, et ce que toi tu as fait
+  - _Réalisations :_
+    -
+    -
+
+Si le projet était collectif, dis-le. L'IA écrira "j'ai participé à" et pas "j'ai développé". C'est ce qui te sauve en entretien.
+
+## 6. Compétences techniques
+
+Sois honnête sur le niveau : si une techno est mentionnée sur le CV, tu dois pouvoir en parler 5 minutes.
+
+- **Langages :**
+- **Frameworks et bibliothèques :**
+- **Bases de données :**
+- **Outils et méthodes :**
+- **Domaines :** par exemple traitement du signal, vision par ordinateur, systèmes distribués
+
+## 7. Langues, prix, engagements
+
+- **Langues :** français (natif), anglais (niveau, certification éventuelle)
+- **Certifications :** intitulé, organisme, date
+- **Prix et distinctions :** intitulé, classement, année, contre combien de participants
+- **Engagements :** responsabilités associatives, animation d'ateliers, tutorat, bénévolat
+
+Les prix et les engagements ne servent pas à impressionner : ils servent à montrer que tu sais travailler en équipe, prendre une initiative, tenir un délai. Précise le contexte.
+
+## 8. Mon tableau de correspondance
+
+Pour chaque type d'offre que tu vises, dis à l'IA quelles expériences sortir.
+
+| Type d'offre       | Expériences à mettre en avant           | Compétences clés à afficher |
+| ------------------ | --------------------------------------- | --------------------------- |
+| Full stack / web   | Nom du stage, nom du projet             | PHP, React, Docker          |
+| Data / IA          | Nom du projet ML, nom de la compétition | Python, PyTorch, NLP        |
+| Embarqué / système | Nom du projet en C, nom du TP           | C, STM32, Linux             |
+
+## 9. Ce que je ne veux jamais voir sur mes candidatures
+
+- Ma note du baccalauréat
+- (à compléter au fil du temps)
+
+## 10. Mes leçons apprises
+
+Section vide au départ. Après chaque refus, écris ici ce qui n'a pas marché.
+
+- **Entreprise, poste, date du refus**
+  - Ce qui manquait dans mon dossier :
+  - Ce que j'avais mis à tort :
+  - Règle à appliquer la prochaine fois :
+</script>
+
+<script>
+  (function () {
+    var previews = [
+      ["src-instructions", "prev-instructions"],
+      ["src-profil", "prev-profil"],
+      ["src-confirm", "prev-confirm"],
+      ["src-extract", "prev-extract"],
+      ["src-generate", "prev-generate"]
+    ];
+
+    previews.forEach(function (pair) {
+      var src = document.getElementById(pair[0]);
+      var target = document.getElementById(pair[1]);
+      if (src && target) target.textContent = src.textContent.trim();
+    });
+
+    function fallbackCopy(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    document.querySelectorAll("button.copy").forEach(function (btn) {
+      var original = btn.textContent;
+      btn.addEventListener("click", function () {
+        var src = document.getElementById(btn.getAttribute("data-src"));
+        if (!src) return;
+        var text = src.textContent.trim();
+
+        function done(ok) {
+          btn.textContent = ok ? "Copié" : "Sélectionne et fais Ctrl+C";
+          btn.setAttribute("data-done", "1");
+          setTimeout(function () {
+            btn.textContent = original;
+            btn.removeAttribute("data-done");
+          }, 2200);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            done(true);
+          }, function () {
+            done(fallbackCopy(text));
+          });
+        } else {
+          done(fallbackCopy(text));
+        }
+      });
+    });
+  })();
+</script>
