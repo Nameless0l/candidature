@@ -3,6 +3,8 @@
 - Date: 2026-09-29
 - Status: approved in conversation, pending written review
 - Owner: Nameless0l
+- Supersedes: `2026-09-28-standalone-page-and-corpus-design.md` (its shared corpus is
+  merged here, section 8)
 
 ## 1. Goal
 
@@ -10,6 +12,13 @@ Loic's personal system (a large `CLAUDE.md`, Claude Code, LaTeX templates) produ
 a CV and a cover letter tailored to each job offer. The goal is to let classmates who
 only have a browser benefit from the same system, without Loic running any
 infrastructure, paying for anyone's usage, or holding anyone's personal data.
+
+Two outcomes:
+
+1. A classmate with no technical background gets a tailored CV and letter as PDF files,
+   from a single link, keeping their data in their own browser.
+2. Every rejection anyone in the group experiences can become a rule the next person
+   benefits from, through a shared corpus of lessons curated by hand.
 
 The product is a single web page published as a Claude Artifact. It calls Claude on
 the viewer's own account, keeps each person's profile in their own browser, and
@@ -21,12 +30,15 @@ produces the PDF in the browser.
 | --- | --- |
 | Prompt kit (`kit/`, already in this repo) | About twelve manual steps across three sites, rules in prose that the model only partly follows, and a profile stored in a text file that must be pasted again in every conversation. Kept as a fallback for ChatGPT users. |
 | SaaS (Next.js, Postgres, TeX Live server) | Hosting, an API bill, auth, quotas, and Loic becoming the GDPR data controller for the CVs of the whole class. |
+| Standalone page assembling a prompt for any AI, PDF through Overleaf (spec of 2026-09-28) | Written before the capability test, on the assumption that no capability was usable. The test showed that `sample` and `downloads` work and that the page can be shared by public link, which removes the copy-paste and Overleaf steps. Its shared rejection corpus is kept (section 8). |
 | Shared Claude Skill | Installation through Claude settings, most likely a paid plan, no guided screens. Remains the fallback if the gating test in section 3 fails. |
 
 ## 2. Non-goals for v1
 
 - No server, no database, no accounts managed by Loic.
-- No data shared between classmates.
+- No data exchanged between classmates at run time. The shared corpus is curated by
+  hand and shipped with the page.
+- No automated ingestion of contributions into the corpus.
 - No CV import from photos.
 - No DOCX export.
 - No recruiter contact search, no spreadsheet sync.
@@ -61,7 +73,7 @@ Still open when this spec was written:
 
 1. **Gating test.** Can a viewer who is not the owner call `sample` through the public
    link? If not, implementation stops and the project falls back to the shared Skill,
-   reusing the profile schema, the rules and the checker from this spec.
+   reusing the profile schema, the rules, the checker and the corpus from this spec.
 2. Can a free Claude plan use `sample`, and for how many applications per day?
 3. Does pdf.js 3.11.174 extract clean text from real CVs inside the viewer (test 03 of
    the test page)?
@@ -69,7 +81,8 @@ Still open when this spec was written:
 ## 4. Architecture
 
 One artifact made of an `index.html` page and supporting JavaScript files published
-with it. No build step.
+with it. No build step for the app code; only the shared corpus is turned into a
+module by a small script (section 8).
 
 - Declared capabilities: `sample`, `downloads`.
 - External scripts, pinned, from cdnjs: pdfmake 0.2.12 with `vfs_fonts`, loaded at
@@ -81,6 +94,7 @@ with it. No build step.
 viewer's browser
   app (this artifact)
     profile + applications  <->  localStorage, JSON export/import via downloads
+    shared corpus (shipped with the page) + personal lessons  ->  prompt builders
     prompt builders  ->  sample (Claude, viewer's account)  ->  JSON drafts
     checker + sanitizer + fit  ->  pdfmake  ->  PDF via downloads
                                  ->  LaTeX string  ->  clipboard
@@ -94,7 +108,9 @@ Pure units have no DOM access and run unchanged in Node for tests.
 | --- | --- | --- |
 | `profile.js` | pure | Schema, `emptyProfile()`, `validateProfile()`, id assignment, lookups. |
 | `rules.js` | pure | Single source of the writing rules: banned words, phrases, openings, sole-authorship verbs, `RULES_VERSION`, and the French rules text sent to Claude. |
-| `prompts.js` | pure | Builds every prompt string from profile, offer and drafts. |
+| `lessons.js` | pure | Lesson validation, and the selection of lessons for a prompt (section 8). |
+| `corpus-data.js` | generated | The shared corpus and its metadata as an ES module. |
+| `prompts.js` | pure | Builds every prompt string from profile, offer, lessons and drafts. |
 | `checker.js` | pure | Runs the rules of section 7 on a draft, returns violations. |
 | `sanitize.js` | pure | Final deterministic pass that removes long dashes. |
 | `fit.js` | pure | Decides what to trim next when the CV overflows one page. |
@@ -135,7 +151,7 @@ written by the person.
   "awards": [{ "title": "", "period": "", "details": "" }],
   "engagements": [{ "title": "", "period": "", "details": "" }],
   "banned": [""],
-  "lessons": [{ "date": "", "company": "", "role": "", "missing": "", "wrong": "", "rule": "" }],
+  "lessons": [],
   "applications": []
 }
 ```
@@ -146,7 +162,9 @@ Rules:
    education `edu-<n>`. An id never changes once assigned.
 2. **Periods are display strings** ("juin 2025 à août 2025"). No date parsing.
 3. `team.collective` drives the sole-authorship rule of section 7.
-4. Lessons and applications live in the same document, so one export file carries a
+4. `lessons` holds personal lessons, in the Lesson shape of section 8 with
+   `source: "personnel"`.
+5. Lessons and applications live in the same document, so one export file carries a
    person's whole history.
 
 ### Application record
@@ -172,7 +190,7 @@ calls already made.
 | --- | --- | --- |
 | 1. Analyse the offer and propose 3 or 4 experiences with reasons | Claude | 1 |
 | 2. Validate or swap experiences | Person | 0 |
-| 3. Write the CV: headline, hook, bullets | Claude | 1 |
+| 3. Write the CV: hook and bullets | Claude | 1 |
 | 4. Check the rules | Code | 0 |
 | 5. Targeted repair when an error-level rule fails | Claude | 0 or 1 |
 | 6. Preview, manual edits, PDF | Person | 0 |
@@ -191,6 +209,7 @@ Output:
 ```json
 {
   "company": "", "role": "", "contract": "",
+  "domain": "web|data|embedded|consulting|general",
   "keywords": [""], "requirements": [""],
   "selection": [{ "id": "exp-3", "reason": "", "keywords": [""] }],
   "skills": [{ "category": "", "items": [""] }],
@@ -200,8 +219,8 @@ Output:
 ```
 
 Post-processing without Claude: unknown ids are dropped; skills absent from the
-profile's `skills` and `tech` are dropped (case and accent insensitive); an invalid
-color falls back to `#23377B`.
+profile's `skills` and `tech` are dropped (case and accent insensitive); an unknown
+domain becomes `general`; an invalid color falls back to `#23377B`.
 
 ### Step 2, selection
 
@@ -212,9 +231,9 @@ experience when the profile has fewer than 3. The order shown is the ranking use
 
 ### Step 3, write the CV
 
-Input: `rulesForPrompt()`, the 10 most recent lessons, the person's banned list, the
-analysis, `availability.display`, and the selected experiences in full, in ranking
-order.
+Input: `rulesForPrompt()`, the lessons chosen by `lessons.js` for the detected domain
+(section 8), the person's banned list, the analysis, `availability.display`, and the
+selected experiences in full, in ranking order.
 
 Output:
 
@@ -246,9 +265,10 @@ edit re-runs the checker. Actions: "Télécharger le CV" (PDF), "Copier le code 
 
 Optional. Before the call, the person writes one or two sentences answering "Qu'est-ce
 qui t'attire chez eux ?". Input: the letter rules (section 7 of
-`kit/01-instructions-ia.md`), the analysis, the selected experiences, the motivation
-sentence, identity and availability. Output: `{ "subject": "", "paragraphs": ["", "", "", ""] }`.
-Same check, repair and sanitize path as the CV.
+`kit/01-instructions-ia.md`), the selected lessons, the analysis, the selected
+experiences, the motivation sentence, identity and availability. Output:
+`{ "subject": "", "paragraphs": ["", "", "", ""] }`. Same check, repair and sanitize
+path as the CV.
 
 ## 7. Rules enforced by code
 
@@ -281,7 +301,82 @@ again, at most 20 times:
 4. Remove bullets down to one per experience, from the lowest ranked.
 5. Stop and show "Le CV fait deux pages : raccourcis une puce à la main."
 
-## 8. Onboarding
+## 8. Shared rejection corpus
+
+Merged from the design of 2026-09-28. A rejection one person lives through becomes a
+rule for everyone: this is the part no other CV tool has.
+
+### Files
+
+| File | Role |
+| --- | --- |
+| `corpus/lessons.json` | Source of truth: an array of Lesson records. |
+| `corpus/meta.json` | Contribution form URL (empty until the form exists) and date of the last curation. |
+| `corpus/LESSONS.md` | Generated, readable on GitHub. |
+| `app/js/corpus-data.js` | Generated ES module exporting `LESSONS` and `CORPUS_META`, published with the page. |
+
+`scripts/build-corpus.mjs` runs on Node with no dependencies. It validates
+`lessons.json`, then regenerates `LESSONS.md` and `corpus-data.js`. It fails loudly on
+an invalid record, a duplicate id or a missing file, rather than producing a page with
+a hole in it.
+
+### Lesson record
+
+Shared by the corpus and by personal lessons.
+
+```json
+{
+  "id": "2026-02-perception-embarquee",
+  "domain": "web|data|embedded|consulting|general",
+  "company": "",
+  "role": "",
+  "contract": "",
+  "date": "2026-02",
+  "missing": [""],
+  "superfluous": [""],
+  "rule": "",
+  "source": "refus|jury|personnel"
+}
+```
+
+- `id` is `YYYY-MM` plus a slug, unique within its list.
+- `company` may be a sector label when the contributor prefers it.
+- Personal lessons carry `source: "personnel"` and never leave the browser unless the
+  person chooses to share them.
+
+### Selection for a prompt
+
+`lessons.js` returns every personal lesson, most recent first, capped at 10, followed
+by the corpus lessons whose domain equals the domain detected in step 1 or is
+`general`, most recent first, capped at 12. The caps keep prompts bounded as the corpus
+grows.
+
+### Seed
+
+The corpus ships non-empty, from section 8 of Loic's `CLAUDE.md`: the perception role
+rejection of February 2026, the CFA jury feedback, and the cover-letter lessons. Before
+the first publish, Loic decides for each seed whether the company is named or replaced
+by a sector label.
+
+### Contribution
+
+- A Google Form owned by Loic, with no name or email field, stating on its first page
+  that entries are published. Six questions mapping to the Lesson record: domain,
+  company or sector, role and contract, what was missing, what was superfluous, the
+  rule to remember.
+- Until its URL is filled in `corpus/meta.json`, the contribute button is disabled with
+  a one-line note, and the page stays publishable.
+- In the app, after recording a rejection, the person sees "Partager cette leçon avec la
+  promo", with a "Copier la leçon" button and a link to the form. Nothing is prefilled
+  through the URL.
+
+### Curation
+
+Monthly, by hand, about ten minutes: export the form responses, add records to
+`lessons.json`, run the script, commit, republish. Automating it would require a
+server.
+
+## 9. Onboarding
 
 1. The person drops a PDF (pdf.js extraction, first 5 pages) or pastes the text of
    their CV. Extracted text under 80 characters means a scanned PDF: the page asks for
@@ -299,7 +394,7 @@ again, at most 20 times:
 
 Cost: 2 calls, once.
 
-## 9. Rendering
+## 10. Rendering
 
 **CV PDF.** pdfmake, A4, Roboto, margins of 28 pt on the sides and 20 pt at top and
 bottom. Header: name, headline, availability in italics, contact line, links. Then the
@@ -319,7 +414,7 @@ every `itemize` with an explicit label. Copied to the clipboard.
 **File names.** `cv_<prenom>_<nom>_<poste>_<entreprise>.pdf` and the same with `lm_`,
 lowercase ASCII with underscores.
 
-## 10. Storage
+## 11. Storage
 
 - Key `candidature-app/profile/v1`, whole profile as JSON. Every access is wrapped in
   `try`/`catch`.
@@ -333,7 +428,7 @@ lowercase ASCII with underscores.
   last export is older than 14 days.
 - A warning when the document exceeds 4 MB.
 
-## 11. Claude calls
+## 12. Claude calls
 
 - `claude.use("sample")` at boot. `null`, `not_granted` or `sampling_disabled` show a
   gate screen that explains the app needs a Claude account and links to the kit.
@@ -346,33 +441,44 @@ lowercase ASCII with underscores.
 - Before each call, the UTF-8 size of the prompt is measured; above 60 KB the offer or
   CV text is cut further and the person is told.
 
-## 12. Interface
+## 13. Interface
 
 - Screens: gate (when Claude is unavailable), first launch, "Mon parcours", "Une
-  offre", "Mes candidatures".
-- A rejected application asks "Qu'est-ce qui a manqué ?" and "Qu'est-ce que tu avais
-  mis à tort ?" (both optional) and appends a lesson.
-- French copy with accents and no long dashes; the rules version is shown in the
-  footer.
+  offre", "Mes candidatures", "Leçons de la promo".
+- The first-launch screen states the promise in one sentence and shows the corpus size.
+- "Leçons de la promo" lists the corpus grouped by domain, filterable, with the
+  contribute button.
+- A rejected application asks "Qu'est-ce qui a manqué ?", "Qu'est-ce que tu avais mis à
+  tort ?" and "La règle à retenir" (all optional), then stores a personal lesson whose
+  domain, company, role and contract come from the application's analysis. The share
+  prompt of section 8 follows.
+- French copy with accents and no long dashes; the rules version and the corpus size
+  are shown in the footer.
 - Light and dark themes through tokens, reusing the palette of `web/index.html`.
 - Usable from 360 px wide; designed for desktop.
 - Every form control has a stable `id`.
 - A short privacy note: the data stays in the browser and is only sent to Claude,
   through the person's account, when they start a generation.
 
-## 13. Privacy
+## 14. Privacy
 
 - No server and no database: the owner cannot read anyone's profile.
+- The corpus is public and pairs companies with rejection reasons. The form says
+  entries are published; contributors may use a sector label instead of a company name.
+- Loic stores no personal data beyond what people choose to submit through the form.
 - Test fixtures use fictional people only. Loic's real profile never enters this
   repository.
 
-## 14. Testing
+## 15. Testing
 
 - **Unit tests** with `node --test` (Node 18 or later, no dependencies) for every pure
   unit: profile validation and id assignment, each checker rule including apostrophe
   and accent variants, number normalisation, skill filtering, the sanitizer, the fit
-  order with a fake page counter, LaTeX escaping, file names, and prompt builders
-  (required sections present, size under 64 KiB with a large fixture profile).
+  order with a fake page counter, lesson validation and selection, LaTeX escaping, file
+  names, and prompt builders (required sections present, size under 64 KiB with a
+  large fixture profile and a full corpus).
+- **Corpus build.** Tests cover `build-corpus.mjs` on valid and invalid inputs, and one
+  test fails when `corpus-data.js` is out of sync with `lessons.json`.
 - **Module loading.** Pages use `<script type="module">`. The first implementation task
   publishes a minimal page importing one module, to confirm same-origin module loading
   in the viewer. If it fails, the units switch to classic scripts attached to one
@@ -383,25 +489,30 @@ lowercase ASCII with underscores.
   error-level violation remains after repair, and no experience, skill or number is
   invented. The letter must name the company and use the motivation sentence.
 
-## 15. Layout
+## 16. Layout
 
 ```
 candidature-kit/
   app/
     index.html
     js/
-      app.js  claude.js  storage.js  profile.js  rules.js  prompts.js
-      checker.js  sanitize.js  fit.js  render-pdf.js  render-latex.js
-      filenames.js  pdf-text.js  pipeline.js  onboarding.js
+      app.js  claude.js  storage.js  profile.js  rules.js  lessons.js
+      corpus-data.js  prompts.js  checker.js  sanitize.js  fit.js
+      render-pdf.js  render-latex.js  filenames.js  pdf-text.js
+      pipeline.js  onboarding.js
       ui/
     test/
       *.test.js
       fixtures/
+  corpus/
+    lessons.json  meta.json  LESSONS.md
+  scripts/
+    build-corpus.mjs
   package.json        "type": "module", "test": "node --test app/test"
   kit/  templates/  web/   unchanged
 ```
 
-## 16. Risks
+## 17. Risks
 
 | Risk | Mitigation |
 | --- | --- |
@@ -411,3 +522,14 @@ candidature-kit/
 | Poor text extraction from some PDFs | Pasted text fallback. |
 | Browser data loss | Export reminders and a banner when storage is blocked. |
 | False positives from R7 | Tuned on the acceptance fixtures; a false positive costs at most one repair call. |
+| The corpus stays empty | The app is worth shipping without it; Loic's own rejections keep it growing. |
+| Company names in a public corpus | Sector labels allowed; the form states that entries are published. |
+
+## 18. Success criteria
+
+- A classmate with no technical background downloads a tailored CV in under 20 minutes
+  on first use, and in under 5 minutes on later applications.
+- No generated CV needs a manual fix to fit one page or to remove a rule violation in
+  the acceptance runs.
+- The corpus holds at least ten entries two months after launch.
+- Loic stores no personal data beyond voluntary form submissions.
