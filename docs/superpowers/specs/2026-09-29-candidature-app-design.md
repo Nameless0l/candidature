@@ -59,6 +59,7 @@ by the owner in Chrome on Windows.
 | `localStorage` | Available. |
 | Sharing | A page declaring `sample` and `downloads` can be shared as "Anyone with the link". |
 | pdfmake 0.2.12 from cdnjs | One-page CV in 137 ms, 40 KB, Roboto. |
+| `sample` for a non-owner viewer (desktop browser, signed in, outside the owner's organization, public link, 2026-10-07) | Unavailable: `use("sample")`, `use("downloads")` and `use("user")` all resolve `null`. The viewer bar shows "Content is user-generated and unverified." |
 
 Facts from the platform contract (runtime 0.2.61):
 
@@ -74,6 +75,13 @@ Still open when this spec was written:
 1. **Gating test.** Can a viewer who is not the owner call `sample` through the public
    link? If not, implementation stops and the project falls back to the shared Skill,
    reusing the profile schema, the rules, the checker and the corpus from this spec.
+   **Result (2026-10-07): failed.** The Claude Help Center confirms the platform rule:
+   parts of a new artifact that use Claude do not work for people outside the owner's
+   organization, whether they arrive by link or by email invitation, and legacy chat
+   artifacts, which allowed it, cannot be created after September 16, 2026. Sources:
+   https://support.claude.com/en/articles/9547008-publish-and-share-artifacts and
+   https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them.
+   Implementation stopped before Task 18 of the plan; the new direction is Loic's call.
 2. Can a free Claude plan use `sample`, and for how many applications per day?
 3. Does pdf.js 3.11.174 extract clean text from real CVs inside the viewer (test 03 of
    the test page)?
