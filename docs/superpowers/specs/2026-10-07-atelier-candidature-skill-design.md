@@ -79,7 +79,7 @@ Once per classmate, guided by a public guide page:
 1. Settings > Capabilities: turn on "Code execution and file creation" and web search.
 2. Customize > Skills: import `atelier-candidature-<version>.zip`.
 3. Create a project named "Candidatures".
-4. Copy the Google Sheet template (Loic's columns, section 10).
+4. Create an empty Google Sheet and paste the header row that Claude gives (section 10).
 
 Distribution:
 
@@ -136,11 +136,12 @@ Messages meant for the classmate are in French.
 
 | Command | Input | Output |
 | --- | --- | --- |
-| `profil <in> [--write <out>]` | a profile file | `{ok, errors, warnings, profile}`; normalizes, assigns ids, writes `<out>` when asked |
+| `profil <in> [--write <out>]` | a profile file | `{ok, errors, warnings, written, counts}`; normalizes, assigns ids, writes `<out>` when asked |
+| `regles` | none | `{cv, lettre}`: the writing rules of `lib/rules.js` |
 | `lecons <profil> <domain>` | profile, domain | `{text}`: the lessons block for this domain |
 | `verifier <profil> <brouillon>` | profile, draft | `{errors, warnings}` for CV, letter and messages |
 | `generer <profil> <brouillon> <dir>` | profile, draft, output folder | `{cv: {pdf, tex, pages, trims}, letter: {pdf, tex, pages}}`; refuses with the violations when `verifier` finds errors |
-| `ligne <brouillon> [--date <iso>]` | draft | `{tsv, columns}`: the Google Sheet row |
+| `ligne <profil> <brouillon> [--date <iso>]` or `ligne --entetes` | profile and draft | `{tsv, columns}`: the Google Sheet row, or the header row |
 | `diagnostic <dir>` | output folder | environment probe and a compile of a built-in fictional CV and letter, as a French report |
 
 Warnings: `profil` warns about achievements without a number or result, team projects
@@ -198,7 +199,8 @@ The classmate attaches their current CV (PDF). Claude extracts the profile witho
 inventing anything, asks at most 8 follow-up questions in priority order (achievements
 without a result, team projects without a personal role, experiences without context),
 merges the answers, runs `profil --write`, and hands back `profil.json` with the
-instruction to add it to the project. Claude then points to the Sheet template.
+instruction to add it to the project. Claude then gives the Sheet header row from
+`ligne --entetes`.
 
 ### 8.2 Offers
 
@@ -272,7 +274,7 @@ Rules:
 
 The same freshness, sourcing and writing rules apply.
 
-## 10. Google Sheet template
+## 10. Google Sheet columns
 
 Columns, in Loic's order: Entreprise, Intitulé du Poste, Priorité (1-3), Lien de
 l'offre, Source, Date Candidature, Statut, Contact RH, Date Relance, Docs envoyés, Stage,
@@ -283,8 +285,9 @@ JJ/MM/AAAA, "Stage" holding the contract type.
 
 - R1 to R14 from `lib/rules.js` apply to the CV and the letter as today.
 - Messages (email, LinkedIn note, LinkedIn message, follow-up) get R1 (no long dash), R2
-  (banned words), R3 (banned phrases), R4 (no sole authorship on team projects), R5
-  ("Je suis disponible dès") and R7 (numbers present in the profile or the offer).
+  (banned words), R3 (banned phrases), R4 (banned openings), R5 ("Je suis disponible
+  dès") and R7 as a warning (numbers present in the profile, the offer or the
+  classmate's contact details).
 - New R15: the LinkedIn connection note is at most 300 characters (error).
 - Checker messages speak about the conversation, not the old page ("Dans Mon parcours"
   becomes "Dans ton profil").
