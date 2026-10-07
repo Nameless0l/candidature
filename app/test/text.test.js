@@ -3,12 +3,12 @@ import assert from "node:assert/strict";
 import { normalizeApostrophes, lower, fold, containsTerm, startsWithTerm } from "../js/text.js";
 
 test("normalizeApostrophes turns typographic apostrophes into ASCII", () => {
-  assert.equal(normalizeApostrophes("J'ai"), "J'ai");
+  assert.equal(normalizeApostrophes("J’ai"), "J'ai");
   assert.equal(normalizeApostrophes(null), "");
 });
 
 test("fold lowercases and strips accents", () => {
-  assert.equal(fold("Élève-Ingénieur J'ai CONÇU"), "eleve-ingenieur j'ai concu");
+  assert.equal(fold("Élève-Ingénieur J’ai CONÇU"), "eleve-ingenieur j'ai concu");
 });
 
 test("lower keeps accents", () => {

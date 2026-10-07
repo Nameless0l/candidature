@@ -1,5 +1,5 @@
 export function normalizeApostrophes(value) {
-  return String(value ?? "").replace(/[''ʼ]/g, "'");
+  return String(value ?? "").replace(/[‘’ʼ]/g, "'");
 }
 
 export function lower(value) {
