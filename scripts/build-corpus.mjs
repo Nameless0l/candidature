@@ -1,8 +1,8 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { validateLesson } from "../app/js/lessons.js";
-import { DOMAINS, DOMAIN_LABELS } from "../app/js/rules.js";
+import { validateLesson } from "../lib/lessons.js";
+import { DOMAINS, DOMAIN_LABELS } from "../lib/rules.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -10,7 +10,7 @@ export const PATHS = {
   lessons: join(ROOT, "corpus", "lessons.json"),
   meta: join(ROOT, "corpus", "meta.json"),
   markdown: join(ROOT, "corpus", "LESSONS.md"),
-  module: join(ROOT, "app", "js", "corpus-data.js")
+  module: join(ROOT, "lib", "corpus-data.js")
 };
 
 export function checkCorpus(lessons, meta) {
