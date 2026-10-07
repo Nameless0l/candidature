@@ -4,9 +4,15 @@ Un kit pour générer des CV et des lettres de motivation ciblés sur chaque off
 avec une IA et un rendu LaTeX propre. Sans rien installer : tout se fait dans le
 navigateur.
 
-## App
+## Skill Claude
 
-Atelier Candidature : https://claude.ai/artifact/JSZuh51xg3JVCoGTVwTkvc
+`skill/atelier-candidature/` contient la Skill Claude qui fait tout le travail dans claude.ai : profil, recherche d'offres, CV et lettre en LaTeX, contacts et messages, suivi. Les scripts qu'elle exécute viennent de `lib/`.
+
+- `npm test` lance les tests.
+- `npm run skill` fabrique `dist/atelier-candidature-<version>.zip`, le fichier à importer dans claude.ai (Customize > Skills).
+- `npm run corpus` régénère le corpus de leçons après une modification de `corpus/lessons.json`.
+
+Installation pour un camarade : activer « Code execution and file creation » et la recherche web dans les paramètres, importer le zip dans Customize > Skills, créer un projet « Candidatures », puis écrire « Crée mon profil » en joignant son CV.
 
 ## Pour qui
 
