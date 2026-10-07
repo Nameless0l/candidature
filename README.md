@@ -4,6 +4,10 @@ Un kit pour générer des CV et des lettres de motivation ciblés sur chaque off
 avec une IA et un rendu LaTeX propre. Sans rien installer : tout se fait dans le
 navigateur.
 
+## App
+
+Atelier Candidature : https://claude.ai/artifact/JSZuh51xg3JVCoGTVwTkvc
+
 ## Pour qui
 
 Pour un étudiant ou un jeune diplômé qui postule en série, qui perd du temps à

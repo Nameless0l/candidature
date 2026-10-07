@@ -1,0 +1,10 @@
+{
+  "name": "candidature-kit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "corpus": "node scripts/build-corpus.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}
