@@ -49,7 +49,7 @@ The skill is now called `candidature` (it was `atelier-candidature`). It is shar
 ### Packaging
 
 - The samples are named `exemple-profil.json` and `exemple-brouillon.json`, so a search for the student's profile no longer finds them.
-- The description fits in 200 characters, the strictest limit claude.ai documents: one zip imports everywhere, there is no second version to choose.
+- The description puts its trigger words in the first 200 characters. At 952 characters it imports on claude.ai (checked on 5 December 2026), so one zip is enough.
 - Tests check that the documented commands, options, rule codes, limits and JSON examples match the code, and that the zip runs on its own.
 - `essais/` holds three replayable cases with their traps, partly automated.
 

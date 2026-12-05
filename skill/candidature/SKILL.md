@@ -1,6 +1,6 @@
 ---
 name: candidature
-description: Job applications in French for students (CV, lettre de motivation, offres de stage ou d'alternance, contacts RH, mail, note LinkedIn, relance, suivi, entretien, refus). Use for any such request.
+description: Candidature, a job application assistant in French (CV, lettre de motivation, offres de stage ou d'alternance, contacts RH, mail, note LinkedIn, relance, suivi, entretien, refus) for engineering students. Use it whenever the user wants to build or update their candidate profile from a CV, find internship, apprenticeship or job offers, check that an offer fits their dates and situation, write a one-page CV or a cover letter in French or English, prepare a spontaneous application (candidature spontanée), find sourced recruiter or alumni contacts, write an application email, a LinkedIn note, a follow-up or a thank-you message, track applications and due follow-ups, prepare an interview, or learn from a rejection. Use it even for short requests such as "fais-moi un CV pour cette offre", "trouve des offres d'alternance en embarqué", "qui contacter chez Thales ?", "où en sont mes candidatures ?", "j'ai un entretien jeudi" or "j'ai eu un refus".
 metadata:
   version: "1.2.0"
 ---
