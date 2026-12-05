@@ -1,11 +1,22 @@
 {
-  "name": "candidature-kit",
+  "name": "candidature",
+  "version": "1.2.1",
+  "description": "A Claude skill that helps engineering students in France apply for internships and apprenticeships: one-page CV and cover letter, checked facts, contacts, follow-ups, interviews.",
   "private": true,
+  "license": "MIT",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Nameless0l/candidature.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "node --test",
     "corpus": "node scripts/build-corpus.mjs",
     "skill": "node scripts/build-skill.mjs",
-    "guide": "node scripts/build-guide.mjs"
+    "guide": "node scripts/build-guide.mjs",
+    "examples": "node scripts/build-examples.mjs"
   }
 }

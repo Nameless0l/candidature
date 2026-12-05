@@ -1,0 +1,201 @@
+{
+  "kind": "offer",
+  "language": "en",
+  "offerText": "FPGA Design Intern (6 months), Lumetrix Photonics, Grenoble\nPosted on 28 November 2026. Reference: LX-INT-0412. Apply before 15 January 2027.\n\nAbout us\nLumetrix Photonics builds high-speed optical transceivers for data centres. Our digital team (11 engineers) designs the FPGA logic that drives and monitors each module.\n\nYour internship\nFrom February 2027, for 6 months, you will join the digital team to:\n- write and simulate VHDL or SystemVerilog blocks for a 10 Gbit/s serial interface;\n- build a UVM test bench and run it in continuous integration;\n- bring the design up on a Xilinx evaluation board with Vivado;\n- document your work in English.\n\nYour profile\n- engineering student in the final or penultimate year (Bac+4 or Bac+5), electronics or embedded systems;\n- a first FPGA project in VHDL or SystemVerilog;\n- Python scripting is a plus;\n- working English: the team is international and documents everything in English.\n\nPlease send a CV and a cover letter in English.\nOffer page: https://careers.lumetrix-photonics.example/jobs/LX-INT-0412",
+  "offer": {
+    "url": "https://careers.lumetrix-photonics.example/jobs/LX-INT-0412",
+    "source": "Texte collé par l'élève",
+    "publishedAt": "2026-11-28",
+    "reference": "LX-INT-0412",
+    "contract": "Internship",
+    "status": "open",
+    "checkedAt": "2026-12-05",
+    "conditions": {
+      "start": "2027-02",
+      "durationMonths": 6,
+      "contract": "Internship",
+      "rhythm": "",
+      "level": "Bac+4 or Bac+5",
+      "location": "Grenoble",
+      "nationality": "",
+      "clearance": "",
+      "deadline": "2027-01-15",
+      "confirmed": false,
+      "checked": [
+        "level"
+      ]
+    }
+  },
+  "availability": {
+    "display": "Je suis disponible dès février 2027 pour 6 mois"
+  },
+  "target": {
+    "activity": "",
+    "facts": []
+  },
+  "analysis": {
+    "company": "Lumetrix Photonics",
+    "role": "FPGA Design Intern",
+    "contract": "stage",
+    "domain": "electronics",
+    "keywords": [
+      "VHDL",
+      "FPGA",
+      "Vivado",
+      "Python"
+    ],
+    "requirements": [
+      "Bac+4 or Bac+5, electronics or embedded systems",
+      "A first FPGA project in VHDL or SystemVerilog",
+      "Python scripting (a plus)",
+      "Working English"
+    ],
+    "selection": [
+      {
+        "id": "exp-1",
+        "reason": "Projet FPGA en VHDL, le plus proche de l'offre, avec validation sur carte Basys 3 et banc de test en simulation",
+        "keywords": [
+          "VHDL",
+          "FPGA",
+          "Vivado"
+        ]
+      },
+      {
+        "id": "exp-2",
+        "reason": "Projet électronique de carte à 2 couches et mesures, preuve de rigueur en équipe",
+        "keywords": [
+          "electronics"
+        ]
+      },
+      {
+        "id": "exp-3",
+        "reason": "Gestion d'un budget associatif, preuve d'autonomie et de rigueur",
+        "keywords": []
+      }
+    ],
+    "headline": "FPGA Design Internship",
+    "color": "#23377B"
+  },
+  "selection": [
+    "exp-1",
+    "exp-2",
+    "exp-3"
+  ],
+  "cvDraft": {
+    "headline": "FPGA Design Internship",
+    "hook": "Lumetrix Photonics needs FPGA logic checked in simulation before it reaches a board, and my first FPGA project followed the same rule: a UART link validated on a Basys 3 board after a 12-scenario test bench. I bring the patience to stay on a serial link for two weeks until its cause is found.",
+    "bullets": {
+      "exp-1": [
+        "I contributed to a two-person UART transceiver on FPGA: a 115200 baud serial link validated on a Basys 3 board.",
+        "Built a 12-scenario simulation test bench that caught errors before the board was flashed."
+      ],
+      "exp-2": [
+        "I contributed to a three-person class D audio amplifier: a 2-layer board routed in KiCad, distortion measured below 1 % at 5 W.",
+        "My part: the power stage and the measurements."
+      ],
+      "exp-3": [
+        "Kept the annual budget of a 40-member photo club at 3000 euros as treasurer.",
+        "Funded 2 exhibitions."
+      ]
+    },
+    "skills": [
+      {
+        "category": "FPGA and digital design",
+        "items": [
+          "VHDL",
+          "Vivado",
+          "ModelSim"
+        ]
+      },
+      {
+        "category": "Analog and PCB design",
+        "items": [
+          "KiCad",
+          "LTspice"
+        ]
+      },
+      {
+        "category": "Programming",
+        "items": [
+          "C",
+          "Python"
+        ]
+      }
+    ],
+    "translated": {
+      "availability": "I am available from February 2027 for 6 months",
+      "status": "Engineering student in electronics and embedded systems",
+      "languages": [
+        "Vietnamese (native speaker)",
+        "English (B2)"
+      ],
+      "education": {
+        "edu-1": {
+          "school": "ENSEA",
+          "degree": "Master's degree in engineering (Diplôme d'ingénieur), electronics and digital systems",
+          "period": "2025 to 2028",
+          "details": "Second year in 2026 to 2027"
+        }
+      },
+      "experiences": {
+        "exp-1": {
+          "title": "UART transceiver on FPGA",
+          "context": "ENSEA, team project of two",
+          "period": "2026"
+        },
+        "exp-2": {
+          "title": "Class D audio amplifier",
+          "context": "ENSEA, team project of three",
+          "period": "2025 to 2026"
+        },
+        "exp-3": {
+          "title": "Treasurer, ENSEA photo club",
+          "context": "ENSEA photo club, 40 members",
+          "period": "2025 to 2026"
+        }
+      }
+    }
+  },
+  "letterDraft": {
+    "subject": "Application: FPGA Design Internship, reference LX-INT-0412",
+    "recipient": {
+      "civility": "",
+      "name": "",
+      "title": ""
+    },
+    "paragraphs": [
+      "I like digital design because the simulator never lies: either the waveform is right or it is not. That rule is why the FPGA internship at Lumetrix Photonics caught my attention: your digital team writes the logic that drives and monitors each optical module, and that logic has to be right before it reaches a board.",
+      "Lumetrix Photonics builds high-speed optical transceivers for data centres, and the internship asks for a 10 Gbit/s serial interface written in VHDL, then verified with a test bench. My UART transceiver project at ENSEA is close to that work at a much lower speed: a 115200 baud serial link validated on a Basys 3 board, after a 12-scenario test bench in simulation.",
+      "The UART project taught me to simulate before flashing: an error seen in simulation costs far less time. It also taught me patience. For two weeks I worked to get the serial link to converge before finding the clock at fault, and I contributed the receiver and the test bench to that project.",
+      "At ENSEA, I also contributed to a three-person class D audio amplifier, where I worked on the power stage and the measurements: distortion stayed below 1 % at 5 W. Working in a team of three on that board taught me to own one part of a design and to measure it properly.",
+      "Beyond the tools, I bring the patience to stay on a problem until its cause is found, and the habit of checking a result before I trust it. I am available from February 2027 for 6 months, and I would be glad to discuss the internship with your team."
+    ],
+    "closing": ""
+  },
+  "ownWords": [
+    "I like digital design because the simulator never lies: either the waveform is right or it is not.",
+    "The UART project taught me to simulate before flashing: an error seen in simulation costs far less time."
+  ],
+  "motivation": "",
+  "color": "#23377B",
+  "template": "",
+  "extrasLimit": null,
+  "contacts": [],
+  "messages": {
+    "emailSubject": "",
+    "emailBody": "",
+    "linkedinNote": "",
+    "linkedinMessage": "",
+    "followUp": "",
+    "followUp2": "",
+    "thankYou": "",
+    "alumniNote": "",
+    "alumniMessage": ""
+  },
+  "state": {
+    "generatedAt": "2026-12-05",
+    "sentAt": "",
+    "followUps": [],
+    "status": ""
+  }
+}

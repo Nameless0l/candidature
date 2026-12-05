@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 2,
+  "meta": {
+    "createdAt": "2026-12-05T08:52:09.298Z",
+    "updatedAt": "2026-12-05T08:52:09.300Z",
+    "lastExportAt": ""
+  },
+  "identity": {
+    "fullName": "Nguyễn Thị Hương",
+    "email": "huong.nguyen@etudiant.example",
+    "phone": "(+33) 6 00 00 00 01",
+    "city": "Cergy, France",
+    "links": [
+      {
+        "kind": "linkedin",
+        "url": "https://www.linkedin.com/in/huong-nguyen-exemple",
+        "label": "linkedin.com/in/huong-nguyen-exemple"
+      }
+    ],
+    "headline": "Élève ingénieure en électronique, ENSEA",
+    "workRight": ""
+  },
+  "availability": {
+    "contract": "",
+    "display": "Je suis disponible dès juin 2027 pour 3 mois",
+    "start": "2027-06",
+    "durationMonths": 3,
+    "rhythm": "",
+    "level": "",
+    "mobility": ""
+  },
+  "summary": "",
+  "qualities": [
+    {
+      "name": "Patiente",
+      "proof": "Deux semaines à faire converger une liaison série avant de trouver l'horloge en cause"
+    }
+  ],
+  "voice": [],
+  "education": [
+    {
+      "id": "edu-1",
+      "school": "ENSEA",
+      "degree": "Cycle ingénieur, électronique et systèmes numériques",
+      "period": "2025 à 2028",
+      "details": "Deuxième année en 2026 à 2027"
+    }
+  ],
+  "experiences": [
+    {
+      "id": "exp-1",
+      "kind": "project",
+      "title": "Émetteur-récepteur UART sur FPGA",
+      "organization": "ENSEA",
+      "location": "",
+      "period": "2026",
+      "team": {
+        "collective": true,
+        "size": 2,
+        "role": "Le récepteur et le banc de test"
+      },
+      "domain": "électronique numérique",
+      "tech": [
+        "VHDL",
+        "Vivado",
+        "Basys 3"
+      ],
+      "context": "Projet en binôme sur carte Basys 3",
+      "achievements": [
+        "Liaison série à 115200 bauds validée sur carte Basys 3",
+        "Banc de test de 12 scénarios en simulation"
+      ],
+      "learned": "Simuler avant de téléverser : une erreur vue en simulation coûte beaucoup moins de temps."
+    },
+    {
+      "id": "exp-2",
+      "kind": "project",
+      "title": "Amplificateur audio classe D",
+      "organization": "ENSEA",
+      "location": "",
+      "period": "2025 à 2026",
+      "team": {
+        "collective": true,
+        "size": 3,
+        "role": "L'étage de puissance et les mesures"
+      },
+      "domain": "électronique analogique",
+      "tech": [
+        "KiCad",
+        "LTspice"
+      ],
+      "context": "Équipe de 3 personnes",
+      "achievements": [
+        "Carte à 2 couches routée sous KiCad",
+        "Distorsion mesurée sous 1 % à 5 W"
+      ],
+      "learned": ""
+    },
+    {
+      "id": "exp-3",
+      "kind": "associative",
+      "title": "Trésorière du club photo",
+      "organization": "Club photo ENSEA",
+      "location": "",
+      "period": "2025 à 2026",
+      "team": {
+        "collective": true,
+        "size": 40,
+        "role": "Trésorière"
+      },
+      "domain": "associatif",
+      "tech": [],
+      "context": "Club de 40 membres",
+      "achievements": [
+        "Budget annuel de 3000 euros tenu",
+        "2 expositions financées"
+      ],
+      "learned": ""
+    }
+  ],
+  "skills": [
+    {
+      "category": "Numérique",
+      "items": [
+        "VHDL",
+        "Vivado",
+        "ModelSim"
+      ]
+    },
+    {
+      "category": "Analogique",
+      "items": [
+        "KiCad",
+        "LTspice"
+      ]
+    },
+    {
+      "category": "Langages",
+      "items": [
+        "C",
+        "Python"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "name": "Vietnamien",
+      "level": "langue maternelle"
+    },
+    {
+      "name": "Anglais",
+      "level": "B2"
+    }
+  ],
+  "awards": [],
+  "engagements": [],
+  "banned": [],
+  "lessons": [],
+  "preferences": {
+    "template": "epure",
+    "language": "fr"
+  }
+}

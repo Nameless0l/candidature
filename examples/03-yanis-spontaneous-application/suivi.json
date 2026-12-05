@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "applications": [
+    {
+      "id": "2026-12-05-kervalis",
+      "company": "Kervalis",
+      "role": "Stage de fin d'études dans l'équipe Exploitation, sur le cœur de réseau",
+      "contract": "Stage",
+      "kind": "spontaneous",
+      "url": "",
+      "source": "Candidature spontanée",
+      "reference": "",
+      "sentAt": "2026-12-05",
+      "status": "Refus",
+      "followUps": [
+        "2026-12-23"
+      ],
+      "followUpDays": 14,
+      "contact": "Inès ROCHE",
+      "contacts": "Inès ROCHE, Responsable recrutement, https://www.linkedin.com/in/ines-roche-exemple, ines.roche@kervalis.example (à vérifier) ; Karim HADDAD, Directeur de l'exploitation, https://www.linkedin.com/in/karim-haddad-exemple",
+      "documents": [
+        "cv_yanis_benali_stage_fin_etudes_dans_equipe_exploitation_c_ur_kervalis.pdf",
+        "lm_yanis_benali_stage_fin_etudes_dans_equipe_exploitation_c_ur_kervalis.pdf"
+      ],
+      "history": [
+        {
+          "date": "2026-12-05",
+          "status": "Envoyée",
+          "note": ""
+        },
+        {
+          "date": "2026-12-23",
+          "status": "Relancée",
+          "note": "Première relance par mail"
+        },
+        {
+          "date": "2026-12-23",
+          "status": "Refus",
+          "note": "Pas de tuteur disponible avant septembre"
+        }
+      ]
+    }
+  ]
+}

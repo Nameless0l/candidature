@@ -1,0 +1,193 @@
+{
+  "kind": "offer",
+  "language": "fr",
+  "offerText": "Alternance, Ingénieur Développement Logiciel Embarqué (H/F)\nOrbiway Systems, Massy (91), Île-de-France\nPubliée le 20/11/2026. Contrat d'apprentissage ou de professionnalisation, 12 mois. Début : septembre 2027. Référence : OW-ALT-2027-03.\n\nQui sommes-nous ?\nOrbiway Systems conçoit des drones d'inspection pour les réseaux électriques et ferroviaires. 85 personnes, dont 40 en R&D. Nos drones volent 45 minutes et embarquent un calculateur temps réel développé en interne.\n\nVos missions\nAu sein de l'équipe Logiciel Embarqué (8 ingénieurs), vous participez au développement du calculateur de vol :\n- développement de pilotes en C et C++ sur STM32H7 (SPI, I2C, CAN) ;\n- intégration sous FreeRTOS et mesure des temps de réponse ;\n- écriture de tests unitaires et de tests sur banc (objectif : 80 % de couverture) ;\n- revue de code et documentation pour l'équipe.\n\nProfil recherché\n- élève ingénieur Bac+4 ou Bac+5, spécialité systèmes embarqués ou électronique ;\n- bonnes bases en C/C++ et en microcontrôleurs, une première expérience de RTOS est un plus ;\n- anglais technique (documentation, échanges écrits) ;\n- autonomie, goût du travail en équipe, curiosité.\n\nInformations pratiques\nRythme souhaité : 3 semaines en entreprise, 1 semaine à l'école. Télétravail possible 1 jour par semaine. Site accessible en RER B.\nPoste soumis à une enquête administrative : nationalité d'un pays de l'Union européenne requise.\nLien de l'offre : https://carrieres.orbiway-systems.example/offres/OW-ALT-2027-03",
+  "offer": {
+    "url": "https://carrieres.orbiway-systems.example/offres/OW-ALT-2027-03",
+    "source": "Texte collé par l'élève",
+    "publishedAt": "2026-11-20",
+    "reference": "OW-ALT-2027-03",
+    "contract": "Alternance",
+    "status": "unknown",
+    "checkedAt": "2026-12-05",
+    "conditions": {
+      "start": "2027-09",
+      "durationMonths": 12,
+      "contract": "Apprentissage",
+      "rhythm": "3 semaines en entreprise, 1 semaine à l'école",
+      "level": "Bac+4 ou Bac+5",
+      "location": "Massy",
+      "nationality": "Union européenne",
+      "clearance": "Enquête administrative",
+      "deadline": "",
+      "confirmed": false,
+      "checked": [
+        "level",
+        "location",
+        "nationality"
+      ]
+    }
+  },
+  "availability": {
+    "display": ""
+  },
+  "target": {
+    "activity": "",
+    "facts": []
+  },
+  "analysis": {
+    "company": "Orbiway Systems",
+    "role": "Ingénieur Développement Logiciel Embarqué",
+    "contract": "alternance",
+    "domain": "embedded",
+    "keywords": [
+      "C++",
+      "STM32H7",
+      "FreeRTOS",
+      "CAN",
+      "I2C",
+      "temps réel",
+      "tests unitaires"
+    ],
+    "requirements": [
+      "Bac+4 ou Bac+5",
+      "systèmes embarqués ou électronique",
+      "C/C++ et microcontrôleurs",
+      "anglais technique"
+    ],
+    "selection": [
+      {
+        "id": "exp-1",
+        "reason": "Stage firmware : pilote capteur sous FreeRTOS, mémoire et correction de bug",
+        "keywords": [
+          "FreeRTOS",
+          "C",
+          "STM32",
+          "I2C"
+        ]
+      },
+      {
+        "id": "exp-3",
+        "reason": "Analyseur CAN en C++ avec tests à 85 % de couverture",
+        "keywords": [
+          "C++",
+          "CAN",
+          "tests unitaires"
+        ]
+      },
+      {
+        "id": "exp-2",
+        "reason": "Robot en C++ : régulation PID et mémoire statique, en équipe",
+        "keywords": [
+          "C++",
+          "temps réel"
+        ]
+      }
+    ],
+    "headline": "Alternance Ingénieure Développement Embarqué",
+    "color": "#23377B"
+  },
+  "selection": [
+    "exp-1",
+    "exp-3",
+    "exp-2"
+  ],
+  "cvDraft": {
+    "headline": "Alternance Ingénieure Développement Embarqué",
+    "hook": "Orbiway Systems développe le calculateur temps réel de ses drones d'inspection, sous FreeRTOS. Au stage de Tilia Instruments, j'ai porté un pilote de capteur inertiel vers ce RTOS et ramené la latence de 12 ms à 3 ms. Tenace et à l'écoute, je cherche une panne en relisant les traces avant de toucher au code.",
+    "bullets": {
+      "exp-1": [
+        "Portage du pilote de capteur inertiel vers FreeRTOS, mon sujet dans une équipe firmware de 5 personnes : latence ramenée de 12 ms à 3 ms",
+        "Correction d'une corruption mémoire isolée en 3 jours en relisant les traces"
+      ],
+      "exp-3": [
+        "Analyseur de trames CAN en C++ : fichiers de 2 Go traités sous 50 Mo de mémoire",
+        "Tests unitaires GoogleTest sur CMake : couverture de 85 %"
+      ],
+      "exp-2": [
+        "J'ai participé à un robot suiveur de ligne en C++ : régulation PID stable jusqu'à 1,2 m/s",
+        "Empreinte mémoire réduite de 40 % en remplaçant les allocations dynamiques par des tampons statiques"
+      ]
+    },
+    "skills": [
+      {
+        "category": "Langages",
+        "items": [
+          "C",
+          "C++",
+          "Python"
+        ]
+      },
+      {
+        "category": "Outils",
+        "items": [
+          "Git",
+          "CMake",
+          "Docker"
+        ]
+      }
+    ]
+  },
+  "letterDraft": {
+    "subject": "Candidature en alternance, Ingénieur Développement Logiciel Embarqué, réf. OW-ALT-2027-03",
+    "recipient": {
+      "civility": "Madame",
+      "name": "Sophie LAMBERT",
+      "title": "Chargée de recrutement"
+    },
+    "paragraphs": [
+      "Orbiway Systems met des drones d'inspection au service des réseaux électriques et ferroviaires, et son calculateur temps réel doit tenir 45 minutes de vol : c'est le type de contrainte qui me fait aimer l'embarqué. Ce qui me plaît dans l'embarqué, c'est qu'un bug se voit : le drone dévie, et on ne peut pas tricher avec lui.",
+      "Au stage de Tilia Instruments, j'ai porté le pilote d'un capteur inertiel vers FreeRTOS, dans une équipe firmware de 5 personnes. La latence est passée de 12 ms à 3 ms. Une corruption mémoire m'a pris trois jours : j'ai relu les traces avant de toucher au code, et c'est ce réflexe que j'apporterai à votre équipe logiciel de 8 ingénieurs.",
+      "Mon analyseur de trames CAN, écrit en C++, traite des fichiers de 2 Go sous 50 Mo de mémoire, avec 85 % de couverture de tests. Sur le robot suiveur de ligne, en équipe de 4, j'ai participé à une régulation PID stable jusqu'à 1,2 m/s. J'ai appris à défendre une idée sans m'y accrocher quand les mesures donnent raison à un coéquipier.",
+      "Je suis disponible dès septembre 2027 pour 12 mois, sur un rythme de 3 semaines en entreprise et 1 semaine à l'école. Je suis en dernière année du cycle ingénieur, et je veux apporter à votre équipe la même méthode : vérifier avant de modifier."
+    ],
+    "closing": ""
+  },
+  "ownWords": [
+    "Ce qui me plaît dans l'embarqué, c'est qu'un bug se voit : le drone dévie, et on ne peut pas tricher avec lui.",
+    "J'ai appris à défendre une idée sans m'y accrocher quand les mesures donnent raison à un coéquipier."
+  ],
+  "motivation": "",
+  "color": "#23377B",
+  "template": "",
+  "extrasLimit": null,
+  "contacts": [
+    {
+      "name": "Sophie LAMBERT",
+      "title": "Chargée de recrutement et relations écoles",
+      "relation": "recruteur",
+      "linkedin": "https://www.linkedin.com/in/sophie-lambert-exemple",
+      "source": "https://carrieres.orbiway-systems.example/equipe",
+      "email": "",
+      "emailStatus": "",
+      "emailSource": ""
+    },
+    {
+      "name": "Équipe recrutement",
+      "title": "Boîte générique publiée sur la page carrières",
+      "relation": "autre",
+      "linkedin": "",
+      "source": "https://carrieres.orbiway-systems.example/equipe",
+      "email": "recrutement@orbiway-systems.example",
+      "emailStatus": "found",
+      "emailSource": "https://carrieres.orbiway-systems.example/equipe"
+    }
+  ],
+  "messages": {
+    "emailSubject": "Candidature, Ingénieur Développement Logiciel Embarqué, réf. OW-ALT-2027-03, Camille MARTIN",
+    "emailBody": "Bonjour,\n\nJe postule à l'alternance Ingénieur Développement Logiciel Embarqué (réf. OW-ALT-2027-03). Au stage chez Tilia Instruments, j'ai porté un pilote de capteur inertiel vers FreeRTOS et ramené la latence de 12 ms à 3 ms.\n\nJe suis disponible dès septembre 2027 pour 12 mois, sur un rythme de 3 semaines en entreprise et 1 semaine à l'école.\n\nVous trouverez en pièce jointe mon CV et ma lettre de motivation.\n\nCamille MARTIN\n(+33) 6 00 00 00 00",
+    "linkedinNote": "Bonjour Sophie, je postule à l'alternance Ingénieur Développement Logiciel Embarqué (réf. OW-ALT-2027-03). Un échange avec vous m'aiderait à mieux cerner l'équipe.",
+    "linkedinMessage": "Bonjour Sophie, merci d'avoir accepté ma demande. Je postule à l'alternance Ingénieur Développement Logiciel Embarqué (réf. OW-ALT-2027-03). Au stage chez Tilia Instruments, j'ai porté un pilote de capteur inertiel vers FreeRTOS et ramené la latence de 12 ms à 3 ms. Je suis disponible dès septembre 2027 pour 12 mois, sur un rythme de 3 semaines en entreprise et 1 semaine à l'école. Camille MARTIN",
+    "followUp": "",
+    "followUp2": "",
+    "thankYou": "",
+    "alumniNote": "",
+    "alumniMessage": ""
+  },
+  "state": {
+    "generatedAt": "2026-12-05",
+    "sentAt": "2026-12-05",
+    "followUps": [],
+    "status": "Envoyée"
+  }
+}

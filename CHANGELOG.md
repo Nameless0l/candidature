@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.1 (2026-12-05)
+
+The repository is public.
+
+- Letter: « À l'attention de » becomes « À l'attention d' » before a name that starts with a vowel or an h (« À l'attention d'Inès ROCHE »).
+- `examples/`: the three replayed students, with their conversation, what the checker refused, the conditions, the messages, the tracking and the PDFs. `npm run examples` rebuilds the documents, and `npm test` checks that every example draft still passes the checker.
+- An English README with a French version, a contributing guide, issue templates for bugs and for lessons from rejections, continuous integration on Node 22 and 24, and the MIT license.
+- The first version without a skill moved to `legacy/`.
+
 ## 1.2.0 (2026-12-05)
 
 Result of the audit of 4 December 2026 (`travail_claude/audit_atelier_candidature_2026-12-04.md` in the author's notes). Profiles and drafts written by 1.0.0 still load: `profil --write` upgrades a profile to schema 2.

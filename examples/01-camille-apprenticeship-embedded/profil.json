@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 2,
+  "meta": {
+    "createdAt": "2026-12-05T08:50:43.109Z",
+    "updatedAt": "2026-12-05T08:50:43.111Z",
+    "lastExportAt": ""
+  },
+  "identity": {
+    "fullName": "Camille MARTIN",
+    "email": "camille.martin@etudiant.example",
+    "phone": "(+33) 6 00 00 00 00",
+    "city": "Cergy, France",
+    "links": [
+      {
+        "kind": "github",
+        "url": "https://github.com/camille-martin-exemple",
+        "label": "github.com/camille-martin-exemple"
+      }
+    ],
+    "headline": "Élève ingénieure en systèmes embarqués",
+    "workRight": ""
+  },
+  "availability": {
+    "contract": "alternance",
+    "display": "Je suis disponible dès septembre 2027 pour 12 mois",
+    "start": "2027-09",
+    "durationMonths": 12,
+    "rhythm": "3 semaines en entreprise, 1 semaine à l'école",
+    "level": "Bac+5, dernière année",
+    "mobility": ""
+  },
+  "summary": "",
+  "qualities": [
+    {
+      "name": "Tenace",
+      "proof": "J'ai isolé la corruption mémoire en 3 jours en relisant les traces"
+    },
+    {
+      "name": "À l'écoute",
+      "proof": "Dans le robot, j'ai abandonné mon réglage quand les mesures ont donné raison à un coéquipier"
+    }
+  ],
+  "voice": [],
+  "education": [
+    {
+      "id": "edu-1",
+      "school": "ENSEA",
+      "degree": "Cycle ingénieur, systèmes embarqués",
+      "period": "2025 à 2028",
+      "details": ""
+    }
+  ],
+  "experiences": [
+    {
+      "id": "exp-1",
+      "kind": "work",
+      "title": "Stage développeur firmware",
+      "organization": "Tilia Instruments",
+      "location": "Massy",
+      "period": "juin 2026 à août 2026",
+      "team": {
+        "collective": true,
+        "size": 5,
+        "role": "Le portage du pilote était mon sujet"
+      },
+      "domain": "embarqué",
+      "tech": [
+        "C",
+        "STM32",
+        "FreeRTOS",
+        "I2C"
+      ],
+      "context": "Équipe firmware de 5 personnes",
+      "achievements": [
+        "Portage du pilote de capteur inertiel vers FreeRTOS, latence ramenée de 12 ms à 3 ms",
+        "Correction d'une corruption mémoire isolée en 3 jours"
+      ],
+      "learned": "Chercher une panne avec méthode : relire les traces avant de toucher au code."
+    },
+    {
+      "id": "exp-2",
+      "kind": "project",
+      "title": "Robot suiveur de ligne",
+      "organization": "ENSEA",
+      "location": "",
+      "period": "2026",
+      "team": {
+        "collective": true,
+        "size": 4,
+        "role": ""
+      },
+      "domain": "robotique",
+      "tech": [
+        "C++",
+        "PID"
+      ],
+      "context": "Projet d'équipe de 4 étudiants",
+      "achievements": [
+        "Régulation PID, asservissement stable jusqu'à 1,2 m/s",
+        "Empreinte mémoire réduite de 40 % en remplaçant les allocations dynamiques par des tampons statiques"
+      ],
+      "learned": ""
+    },
+    {
+      "id": "exp-3",
+      "kind": "project",
+      "title": "Analyseur de trames CAN",
+      "organization": "Projet personnel",
+      "location": "",
+      "period": "2025 à 2026",
+      "team": {
+        "collective": false,
+        "size": null,
+        "role": ""
+      },
+      "domain": "embarqué",
+      "tech": [
+        "C++",
+        "CMake",
+        "GoogleTest",
+        "CAN"
+      ],
+      "context": "",
+      "achievements": [
+        "Fichiers de 2 Go traités sous 50 Mo de mémoire",
+        "Couverture de tests de 85 %"
+      ],
+      "learned": ""
+    },
+    {
+      "id": "exp-4",
+      "kind": "work",
+      "title": "Serveuse",
+      "organization": "Brasserie du Port",
+      "location": "Cergy",
+      "period": "été 2024",
+      "team": {
+        "collective": false,
+        "size": null,
+        "role": ""
+      },
+      "domain": "service",
+      "tech": [],
+      "context": "",
+      "achievements": [
+        "Service de 80 couverts par soir"
+      ],
+      "learned": ""
+    }
+  ],
+  "skills": [
+    {
+      "category": "Langages",
+      "items": [
+        "C",
+        "C++",
+        "Python"
+      ]
+    },
+    {
+      "category": "Outils",
+      "items": [
+        "Git",
+        "CMake",
+        "Docker"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "name": "Anglais",
+      "level": "C1"
+    }
+  ],
+  "awards": [
+    {
+      "title": "Deuxième place, concours robotique (14 équipes)",
+      "period": "2026",
+      "details": ""
+    }
+  ],
+  "engagements": [
+    {
+      "title": "Responsable technique du club robotique (12 membres)",
+      "period": "2026",
+      "details": ""
+    }
+  ],
+  "banned": [],
+  "lessons": [],
+  "preferences": {
+    "template": "",
+    "language": "fr"
+  }
+}

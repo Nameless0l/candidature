@@ -1,0 +1,201 @@
+{
+  "kind": "spontaneous",
+  "language": "fr",
+  "offerText": "",
+  "offer": {
+    "contract": "Stage"
+  },
+  "target": {
+    "activity": "Réseaux 5G privés pour les sites industriels, les ports et les entrepôts",
+    "facts": [
+      {
+        "fact": "En novembre 2026, Kervalis a mis en service le réseau 5G privé du port de Brest : 14 antennes, 300 engins connectés",
+        "source": "https://www.kervalis.example/solutions/5g-privee"
+      },
+      {
+        "fact": "Les réseaux de Kervalis reposent sur un cœur de réseau ouvert, déployé sous Linux et conteneurs",
+        "source": "https://www.kervalis.example/solutions/5g-privee"
+      },
+      {
+        "fact": "L'équipe Exploitation de Kervalis supervise 40 sites, jour et nuit",
+        "source": "https://www.kervalis.example/solutions/5g-privee"
+      }
+    ]
+  },
+  "analysis": {
+    "company": "Kervalis",
+    "role": "Stage de fin d'études dans l'équipe Exploitation, sur le cœur de réseau",
+    "contract": "stage",
+    "domain": "telecom",
+    "keywords": [
+      "5G privée",
+      "cœur de réseau",
+      "exploitation",
+      "Linux",
+      "conteneurs",
+      "supervision"
+    ],
+    "requirements": [],
+    "selection": [
+      {
+        "id": "exp-1",
+        "reason": "Exploitation d'un réseau en production",
+        "keywords": [
+          "exploitation",
+          "production"
+        ]
+      },
+      {
+        "id": "exp-2",
+        "reason": "Cœur de réseau 5G sous Linux et conteneurs",
+        "keywords": [
+          "5G",
+          "cœur de réseau",
+          "Docker"
+        ]
+      },
+      {
+        "id": "exp-4",
+        "reason": "Fiabilité d'un réseau utilisé au quotidien",
+        "keywords": [
+          "exploitation",
+          "pannes"
+        ]
+      },
+      {
+        "id": "exp-3",
+        "reason": "Supervision et détection sur un réseau",
+        "keywords": [
+          "supervision",
+          "Suricata"
+        ]
+      }
+    ],
+    "headline": "Stage de fin d'études, exploitation du cœur de réseau 5G",
+    "color": "#23377B"
+  },
+  "selection": [
+    "exp-1",
+    "exp-2",
+    "exp-4",
+    "exp-3"
+  ],
+  "cvDraft": {
+    "headline": "Stage de fin d'études, exploitation du cœur de réseau 5G",
+    "hook": "Kervalis supervise 40 sites en 5G privée : je propose un stage de fin d'études dans l'équipe Exploitation, sur le cœur de réseau. J'ai migré 14 commutateurs sans coupure chez Opalys Fibre et j'ai participé à un réseau 5G privé sous Open5GS et srsRAN, dont j'ai tenu le cœur de réseau. Je prépare le retour arrière avant toute intervention en production.",
+    "bullets": {
+      "exp-1": [
+        "Migration de 14 commutateurs vers une nouvelle architecture VLAN sans coupure de service, dans une équipe d'exploitation de 7 personnes",
+        "Script Python d'audit de configuration : 300 équipements contrôlés en 4 minutes",
+        "Appris sur le terrain : préparer le retour arrière avant d'intervenir sur un réseau en production"
+      ],
+      "exp-2": [
+        "Participation à un réseau 5G privé de démonstration sous Open5GS, srsRAN et Docker, en équipe de 5 : le cœur de réseau et les mesures étaient ma part",
+        "Débit descendant de 85 Mbit/s mesuré sur la maquette",
+        "Procédure d'installation reprise par la promotion suivante"
+      ],
+      "exp-4": [
+        "Refonte du câblage du réseau du foyer étudiant, administré sous Linux pour 200 utilisateurs",
+        "Pannes ramenées de 5 à 1 par mois après la refonte"
+      ],
+      "exp-3": [
+        "Banc de 6 capteurs attaqué par 12 scénarios rejoués avec Scapy",
+        "10 scénarios sur 12 détectés avec Suricata"
+      ]
+    },
+    "skills": [
+      {
+        "category": "Télécoms",
+        "items": [
+          "Open5GS",
+          "srsRAN"
+        ]
+      },
+      {
+        "category": "Réseaux",
+        "items": [
+          "VLAN",
+          "OSPF",
+          "BGP",
+          "Wireshark"
+        ]
+      },
+      {
+        "category": "Systèmes",
+        "items": [
+          "Linux",
+          "Docker",
+          "Python",
+          "Bash"
+        ]
+      },
+      {
+        "category": "Sécurité",
+        "items": [
+          "Suricata",
+          "Scapy"
+        ]
+      }
+    ]
+  },
+  "letterDraft": {
+    "subject": "Candidature spontanée, stage de fin d'études sur le cœur de réseau 5G",
+    "recipient": {
+      "civility": "",
+      "name": "Inès ROCHE",
+      "title": "Responsable recrutement"
+    },
+    "paragraphs": [
+      "Un port qui s'arrête parce que le réseau tombe, c'est le genre de problème sur lequel je veux travailler. Kervalis a mis en service en novembre 2026 le réseau 5G privé du port de Brest, avec 14 antennes et 300 engins connectés, et son équipe Exploitation supervise 40 sites, jour et nuit. Tenir un réseau qui ne doit jamais s'arrêter : c'est ce métier qui me donne envie de vous écrire.",
+      "Chez Opalys Fibre, à Rennes, j'ai migré 14 commutateurs vers une nouvelle architecture VLAN sans coupure de service, dans une équipe d'exploitation de 7 personnes. J'y ai appris ce que les cours n'enseignent pas : préparer le retour arrière avant d'intervenir sur un réseau en production. Le script Python d'audit que j'ai écrit contrôlait 300 équipements en 4 minutes.",
+      "J'aime les réseaux parce qu'on ne peut pas mentir à une capture de trames. C'est dans cet esprit que j'ai participé au réseau 5G privé de démonstration de l'ENSEA, en équipe de 5 : j'avais le cœur de réseau et les mesures, soit 85 Mbit/s en descendant, et la promotion suivante a repris notre procédure d'installation.",
+      "Je vous propose un stage de fin d'études dans l'équipe Exploitation, sur le cœur de réseau. Comme responsable du réseau du foyer de l'ENSEA, j'ai ramené les pannes de 5 à 1 par mois pour 200 étudiants en refaisant le câblage. Je suis disponible dès février 2027 pour 6 mois, et je viendrai volontiers vous présenter mon travail."
+    ],
+    "closing": ""
+  },
+  "ownWords": [
+    "J'aime les réseaux parce qu'on ne peut pas mentir à une capture de trames.",
+    "Un port qui s'arrête parce que le réseau tombe, c'est le genre de problème sur lequel je veux travailler."
+  ],
+  "motivation": "",
+  "color": "#23377B",
+  "template": "moderne",
+  "extrasLimit": null,
+  "contacts": [
+    {
+      "name": "Inès ROCHE",
+      "title": "Responsable recrutement",
+      "relation": "recruteur",
+      "linkedin": "https://www.linkedin.com/in/ines-roche-exemple",
+      "source": "https://www.kervalis.example/equipe",
+      "email": "ines.roche@kervalis.example",
+      "emailStatus": "deduced",
+      "emailSource": "https://www.kervalis.example/equipe"
+    },
+    {
+      "name": "Karim HADDAD",
+      "title": "Directeur de l'exploitation",
+      "relation": "ancien",
+      "linkedin": "https://www.linkedin.com/in/karim-haddad-exemple",
+      "source": "https://www.kervalis.example/equipe",
+      "email": "",
+      "emailStatus": "",
+      "emailSource": ""
+    }
+  ],
+  "messages": {
+    "emailSubject": "Candidature spontanée, stage de fin d'études réseau 5G, Yanis BENALI",
+    "emailBody": "Bonjour,\n\nVotre adresse n'est pas publiée : je l'ai déduite du format visible sur la page équipe de Kervalis.\n\nJe souhaite faire mon stage de fin d'études dans votre équipe Exploitation, sur le cœur de réseau. J'ai migré 14 commutateurs sans coupure chez Opalys Fibre et pris en charge le cœur de réseau d'une maquette 5G privée à 85 Mbit/s. Je suis disponible dès février 2027 pour 6 mois. Mon CV et ma lettre sont joints.\n\nYanis BENALI\n(+33) 6 00 00 00 02",
+    "linkedinNote": "Bonjour Inès, je propose un stage de fin d'études à l'équipe Exploitation de Kervalis, sur le cœur de réseau 5G, dès février 2027. Je vous ai écrit par mail.",
+    "linkedinMessage": "Bonjour Inès, merci d'avoir accepté ma demande. Je souhaite faire mon stage de fin d'études chez Kervalis, dans l'équipe Exploitation, sur le cœur de réseau 5G. J'ai migré 14 commutateurs sans coupure chez Opalys Fibre et participé à une maquette 5G privée sous Open5GS. Je suis disponible dès février 2027 pour 6 mois. Mon CV et ma lettre sont dans votre boîte mail.",
+    "alumniNote": "Bonjour Karim, je prépare mon stage de fin d'études à l'ENSEA et votre parcours à l'exploitation chez Kervalis m'intéresse. Auriez-vous quinze minutes pour me conseiller ?",
+    "alumniMessage": "Bonjour Karim, merci d'avoir accepté ma demande. Je suis en dernière année à l'ENSEA, en réseaux et télécoms. J'ai participé à un réseau 5G privé de démonstration sous Open5GS et srsRAN, et migré 14 commutateurs sans coupure chez Opalys Fibre. Avant de candidater à Kervalis, j'aimerais votre avis sur ce qu'on attend d'un stagiaire dans l'équipe Exploitation. Auriez-vous quinze minutes cette semaine, ou quelques lignes par message ?",
+    "followUp": "Bonjour,\n\nJe vous ai écrit le 5 décembre pour un stage de fin d'études dans l'équipe Exploitation de Kervalis, sur le cœur de réseau. Mon CV et ma lettre sont de nouveau joints. Je suis disponible dès février 2027 pour 6 mois et je peux présenter mon travail en quinze minutes, par téléphone ou en visio.\n\nYanis BENALI\n(+33) 6 00 00 00 02"
+  },
+  "state": {
+    "generatedAt": "",
+    "sentAt": "2026-12-05",
+    "followUps": [],
+    "status": "Envoyée"
+  }
+}

@@ -11,3 +11,5 @@ dist/
 !docs/guide/*.pdf
 docs/guide/build/
 docs/guide/images/
+!examples/**/*.pdf
+examples/.build/

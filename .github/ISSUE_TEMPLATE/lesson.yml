@@ -1,0 +1,69 @@
+name: Leçon tirée d'un refus
+description: Partage ce qu'un refus, un jury ou un entretien t'a appris, pour toute la promo.
+labels: [lesson]
+body:
+  - type: markdown
+    attributes:
+      value: Ce ticket est public et lié à ton compte GitHub. N'écris aucun nom de personne ; si tu préfères, donne seulement le secteur de l'entreprise. Après « J'ai eu un refus », le skill t'écrit un texte dans le même ordre que ces champs.
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Domaine
+      options:
+        - Web et full stack
+        - Data et IA
+        - Embarqué et systèmes
+        - Électronique et FPGA
+        - Télécoms et réseaux
+        - Cybersécurité
+        - Automatique et robotique
+        - Énergie et électrotechnique
+        - Conseil et gestion de projet
+        - Toutes candidatures
+    validations:
+      required: true
+  - type: input
+    id: company
+    attributes:
+      label: Entreprise ou secteur
+      description: Le nom, ou seulement le secteur si tu préfères.
+  - type: input
+    id: role
+    attributes:
+      label: Poste et contrat
+      description: "Par exemple : ingénieur perception, stage."
+  - type: input
+    id: month
+    attributes:
+      label: Mois de la réponse
+      description: AAAA-MM
+  - type: dropdown
+    id: source
+    attributes:
+      label: D'où vient ce retour ?
+      options:
+        - Refus d'une entreprise
+        - Jury ou simulation d'entretien
+        - Mon propre bilan
+  - type: textarea
+    id: missing
+    attributes:
+      label: Ce qui manquait
+      description: Une idée par ligne.
+  - type: textarea
+    id: superfluous
+    attributes:
+      label: Ce qui était en trop
+      description: Une idée par ligne.
+  - type: textarea
+    id: rule
+    attributes:
+      label: La règle à retenir
+      description: Ce que tu ferais autrement la prochaine fois.
+    validations:
+      required: true
+  - type: input
+    id: scope
+    attributes:
+      label: Sur quelles offres cette règle s'applique-t-elle ?
+      description: "Quelques mots-clés séparés par des virgules, par exemple : perception, véhicule autonome. Laisse vide si elle vaut pour toutes."

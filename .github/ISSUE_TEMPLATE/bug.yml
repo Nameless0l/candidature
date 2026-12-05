@@ -1,0 +1,49 @@
+name: Bug
+description: The skill did something wrong, or a PDF did not come out.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Never paste your real CV, your profil.json or a draft with your data. Describe the problem, or reproduce it with a fictional student of essais/.
+  - type: textarea
+    id: asked
+    attributes:
+      label: What you asked
+      description: Your message to Claude, as you wrote it.
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: What Claude answered or did, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostic
+    attributes:
+      label: Output of « diagnostic »
+      description: When a PDF did not come out, write « diagnostic » in the conversation and paste the report here.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Skill version
+      description: Write « version » in the conversation and copy the answer, or give the release you installed.
+  - type: dropdown
+    id: plan
+    attributes:
+      label: claude.ai plan
+      options:
+        - Free
+        - Pro
+        - Max
+        - Team or Enterprise
+        - I do not know
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: This issue contains no personal data (no name, address, phone number or real CV).
+          required: true

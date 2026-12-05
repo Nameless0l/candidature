@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "applications": [
+    {
+      "id": "2026-12-05-orbiway_systems",
+      "company": "Orbiway Systems",
+      "role": "Ingénieur Développement Logiciel Embarqué",
+      "contract": "Alternance",
+      "kind": "offer",
+      "url": "https://carrieres.orbiway-systems.example/offres/OW-ALT-2027-03",
+      "source": "Texte collé par l'élève",
+      "reference": "OW-ALT-2027-03",
+      "sentAt": "2026-12-05",
+      "status": "Entretien",
+      "followUps": [],
+      "followUpDays": 10,
+      "contact": "Sophie LAMBERT",
+      "contacts": "Sophie LAMBERT, Chargée de recrutement et relations écoles, https://www.linkedin.com/in/sophie-lambert-exemple ; Équipe recrutement, Boîte générique publiée sur la page carrières, recrutement@orbiway-systems.example",
+      "documents": [
+        "cv_camille_martin_ingenieur_developpement_logiciel_embarque_orbiway_systems.pdf",
+        "lm_camille_martin_ingenieur_developpement_logiciel_embarque_orbiway_systems.pdf"
+      ],
+      "history": [
+        {
+          "date": "2026-12-05",
+          "status": "Envoyée",
+          "note": ""
+        },
+        {
+          "date": "2026-12-05",
+          "status": "Entretien",
+          "note": "Entretien prévu jeudi, date exacte non précisée"
+        }
+      ]
+    }
+  ]
+}
