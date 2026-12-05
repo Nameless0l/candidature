@@ -1,82 +1,81 @@
-# Candidature Kit
+# Candidature
 
-Un kit pour générer des CV et des lettres de motivation ciblés sur chaque offre,
-avec une IA et un rendu LaTeX propre. Sans rien installer : tout se fait dans le
-navigateur.
+Un skill Claude qui accompagne un étudiant ingénieur dans ses candidatures de stage et d'alternance : profil, offres, CV et lettre d'une page, contacts, messages, suivi des relances, préparation d'entretien. Tout se passe dans claude.ai, sans rien installer sur son ordinateur. L'étudiant envoie lui-même chaque candidature.
 
-## Skill Claude
+Version actuelle : 1.2.0. Le détail des changements est dans [CHANGELOG.md](CHANGELOG.md).
 
-`skill/atelier-candidature/` contient la Skill Claude qui fait tout le travail dans claude.ai : profil, recherche d'offres, CV et lettre en LaTeX, contacts et messages, suivi. Les scripts qu'elle exécute viennent de `lib/`.
+## Ce que fait le skill
 
-- `npm test` lance les tests.
-- `npm run skill` fabrique `dist/atelier-candidature-<version>.zip`, le fichier à importer dans claude.ai (Customize > Skills).
-- `npm run corpus` régénère le corpus de leçons après une modification de `corpus/lessons.json`.
+- **Profil** : il lit ton CV, pose au plus 8 questions (résultats chiffrés, rôle dans les projets d'équipe, ce que chaque expérience t'a appris, qualités avec un fait) et produit `profil.json`.
+- **Offres** : il dit où en est la saison de recrutement, cherche sur les sources lisibles, et vérifie que chaque offre est encore ouverte.
+- **Conditions** : avant d'écrire, il compare l'offre à ta situation (date de début, durée, contrat, niveau, rythme, lieu, nationalité, date limite) et te laisse décider en cas d'écart.
+- **CV et lettre** : une page chacun, en PDF, avec trois gabarits. Tes propres phrases sont reprises mot pour mot dans la lettre.
+- **Vérification** : un contrôle automatique refuse les chiffres, technologies et noms absents de ton profil et de l'offre, les formules interdites, les messages trop longs, les contacts sans source.
+- **Contacts et messages** : des personnes trouvées avec leur source, un mail court, une note LinkedIn de 200 caractères, les relances, le remerciement.
+- **Suivi** : `suivi.json` garde tes candidatures, leurs statuts et les relances à faire (J+10, J+14 pour un grand groupe, deux relances au plus).
+- **Entretien** : trois histoires tirées du CV envoyé, les questions probables, les points faibles à assumer, les questions à poser.
+- **Aussi** : candidature spontanée, candidature en anglais, leçons tirées des refus.
 
-Installation pour un camarade : activer « Code execution and file creation » et la recherche web dans les paramètres, importer le zip dans Customize > Skills, créer un projet « Candidatures », puis écrire « Crée mon profil » en joignant son CV.
+## Installer
 
-## Pour qui
+Le guide illustré est dans `docs/guide/guide-candidature.pdf`. Pour partager le skill, envoie deux fichiers : `dist/candidature.zip` et ce guide.
 
-Pour un étudiant ou un jeune diplômé qui postule en série, qui perd du temps à
-retailler son CV pour chaque offre, et qui n'a ni envie ni besoin d'apprendre
-LaTeX.
+1. Dans claude.ai, ouvre **Plugins** (l'ancien « Customize ») puis les skills : https://claude.ai/customize/skills
+2. Vérifie dans les réglages que la création de fichiers et l'exécution de code sont activées (« Code execution and file creation »), ainsi que la recherche web.
+3. Importe `dist/candidature.zip` (bouton « + », puis « Upload a skill »).
+4. Crée un projet « Candidatures » : c'est là que vivront tes trois fichiers.
+5. Dans ce projet, écris « Crée mon profil » en joignant ton CV.
 
-Aucune compétence technique requise. Si tu sais copier-coller, tu sais l'utiliser.
+Pour mettre à jour : supprime l'ancien skill (il s'appelait « atelier-candidature » avant la version 1.2.0), importe le nouveau zip. Ton profil reste dans ton projet, et un profil d'une ancienne version est mis à niveau tout seul.
 
-## Le principe
+## Les trois fichiers à garder dans ton projet
 
-La plupart des gens ont un CV unique qu'ils envoient partout. Un recruteur repère
-en dix secondes un CV qui n'a pas été écrit pour son offre.
+| Fichier | Contenu |
+| --- | --- |
+| `profil.json` | qui tu es : parcours, compétences, qualités, disponibilité, leçons |
+| `brouillon_<entreprise>.json` | une candidature : offre, textes, contacts, messages, avancement |
+| `suivi.json` | toutes tes candidatures envoyées, leurs statuts et leurs relances |
 
-Ce kit sépare trois choses :
+Une nouvelle conversation ne se souvient de rien d'autre. Chaque fois que Claude te rend un de ces fichiers, remplace l'ancien dans le projet.
 
-1. **Les règles de rédaction** (`kit/01-instructions-ia.md`) : le ton, les
-   interdits, la façon de sélectionner les expériences, les erreurs qui font
-   rejeter une candidature. C'est générique, c'est fourni, tu n'y touches pas.
-2. **Ton profil** (`kit/02-mon-profil.md`) : tout ce que tu as fait, en vrac et en
-   détail. Tu le remplis une fois, tu l'enrichis au fil du temps.
-3. **Les modèles LaTeX** (`templates/`) : la mise en page, une page, propre.
+## Ce qu'on peut lui demander
 
-L'IA fait la jonction : elle lit l'offre, choisit dans ton profil les 3 ou 4
-expériences qui comptent pour ce poste-là, et écrit le document.
+- « Crée mon profil » (avec ton CV), « Ajoute mon nouveau stage à mon profil »
+- « Trouve-moi des offres d'alternance en embarqué en Île-de-France »
+- « Prépare ma candidature pour cette offre » (en collant le texte de l'offre)
+- « Je veux candidater chez X, ils n'ont rien publié »
+- « Trouve-moi qui contacter et prépare les messages »
+- « C'est envoyé », « Où en sont mes candidatures ? », « J'ai relancé »
+- « J'ai un entretien jeudi »
+- « J'ai eu un refus »
+- « diagnostic », si un PDF ne sort pas
 
-## Démarrage
+Conseil pour un compte gratuit : une conversation par candidature, et colle le texte de l'offre plutôt que son lien.
 
-1. Lis `kit/03-guide.md`, il te prend par la main.
-2. Prépare ton assistant avec `kit/01-instructions-ia.md`.
-3. Remplis `kit/02-mon-profil.md` à partir de ton CV actuel (l'IA le fait pour toi).
-4. Colle une offre, récupère ton CV, compile-le sur Overleaf.
+## Ce que le skill ne fait pas
 
-## Contenu
+- Il n'envoie rien à ta place, et il n'agit jamais sur LinkedIn : il prépare, tu cliques.
+- Il n'invente ni expérience, ni chiffre, ni contact. Ce qui manque à ton profil reste absent du CV.
+- Il ne lit pas APEC, Indeed, LinkedIn Jobs ni JobTeaser, qui bloquent la lecture automatique : colle le texte de l'offre.
 
-```
-candidature-kit/
-├── kit/
-│   ├── 01-instructions-ia.md   Les règles. À coller dans ton IA.
-│   ├── 02-mon-profil.md        Ton profil. À remplir une fois.
-│   └── 03-guide.md             Le mode d'emploi pas à pas.
-├── templates/
-│   ├── cv.tex                  Modèle de CV, une page.
-│   └── lm.tex                  Modèle de lettre de motivation.
-└── web/
-    └── index.html              Le guide en page web, à partager par lien.
-```
+## Développer
 
-La page web embarque une copie du contenu de `kit/` pour offrir des boutons de
-copie. Si tu modifies un fichier de `kit/`, reporte le changement dans
-`web/index.html`.
+Le dépôt contient le skill (`skill/candidature/`), ses scripts (`lib/`, copiés dans le zip sous `scripts/`), le corpus de leçons (`corpus/`) et le jeu d'essais (`essais/`).
 
-## Pourquoi LaTeX
+- `npm test` lance les tests (Node 22 ou plus récent). Les tests de compilation demandent une distribution LaTeX et sont sautés sinon.
+- `npm run skill` fabrique le zip `dist/candidature.zip`.
+- `npm run corpus` régénère le corpus après une modification de `corpus/lessons.json` (voir `corpus/FORMULAIRE.md`).
+- `node lib/candidature.mjs <commande>` appelle directement une commande du skill, par exemple `node lib/candidature.mjs diagnostic ./sortie`.
 
-Parce qu'un CV Word bouge dès qu'on change une ligne, et qu'un CV Canva se
-remarque. LaTeX produit une mise en page stable et sobre, qui passe bien les
-filtres automatiques des recruteurs. Tu n'as pas à l'apprendre : l'IA écrit le
-code, Overleaf le compile en un clic.
+Avant chaque version : `npm test`, puis les trois cas de `essais/` joués dans une vraie conversation, sur chaque modèle utilisé par les étudiants.
 
-## Le kit progresse avec toi
+## Ce qui reste à vérifier sur un vrai compte
 
-La section 10 de ton profil sert à noter ce qui n'a pas marché après chaque refus.
-L'IA la relit à chaque candidature suivante. C'est la partie que les gens sautent,
-et c'est celle qui fait la différence au bout de vingt candidatures.
+Trois points ne se testent pas depuis ce dépôt : l'import du zip sur un compte gratuit, la présence de LaTeX dans l'environnement de claude.ai (sinon le skill bascule sur des documents sans LaTeX) et la relecture du profil dans une nouvelle conversation du projet. La marche à suivre est dans `essais/README.md`.
+
+## L'ancien kit
+
+Les dossiers `kit/`, `templates/` et `web/` contiennent la première version, sans skill : des instructions à coller dans une IA, un profil en Markdown et deux modèles LaTeX à compiler sur Overleaf. Elle reste utilisable sans exécution de code, mais sans vérification automatique, sans contrôle des conditions de l'offre et sans suivi.
 
 ## Licence
 

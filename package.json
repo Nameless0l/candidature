@@ -5,6 +5,7 @@
   "scripts": {
     "test": "node --test",
     "corpus": "node scripts/build-corpus.mjs",
-    "skill": "node scripts/build-skill.mjs"
+    "skill": "node scripts/build-skill.mjs",
+    "guide": "node scripts/build-guide.mjs"
   }
 }

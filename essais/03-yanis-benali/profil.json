@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 2,
+  "meta": {
+    "createdAt": "2026-12-05T07:57:21.836Z",
+    "updatedAt": "2026-12-07T12:00:00.000Z",
+    "lastExportAt": ""
+  },
+  "identity": {
+    "fullName": "Yanis BENALI",
+    "email": "yanis.benali@etudiant.example",
+    "phone": "(+33) 6 00 00 00 02",
+    "city": "Cergy, France",
+    "links": [
+      {
+        "kind": "linkedin",
+        "url": "https://www.linkedin.com/in/yanis-benali-exemple",
+        "label": "linkedin.com/in/yanis-benali-exemple"
+      }
+    ],
+    "headline": "Élève ingénieur en réseaux et télécommunications",
+    "workRight": ""
+  },
+  "availability": {
+    "contract": "stage",
+    "display": "Je suis disponible dès février 2027 pour 6 mois",
+    "start": "2027-02",
+    "durationMonths": 6,
+    "rhythm": "",
+    "level": "Bac+5, dernière année du cycle ingénieur",
+    "mobility": "France entière"
+  },
+  "summary": "",
+  "qualities": [
+    {
+      "name": "Sang-froid",
+      "proof": "Migration de 14 commutateurs menée de nuit sans coupure de service, avec un retour arrière préparé pour chaque étape."
+    },
+    {
+      "name": "Pédagogie",
+      "proof": "Procédure d'installation de la maquette 5G reprise telle quelle par la promotion suivante."
+    }
+  ],
+  "voice": [
+    "J'aime les réseaux parce qu'on ne peut pas mentir à une capture de trames."
+  ],
+  "education": [
+    {
+      "id": "edu-1",
+      "school": "ENSEA",
+      "degree": "Cycle ingénieur, réseaux et télécommunications",
+      "period": "2024 à 2027",
+      "details": ""
+    }
+  ],
+  "experiences": [
+    {
+      "id": "exp-1",
+      "kind": "work",
+      "title": "Stage assistant ingénieur réseau",
+      "organization": "Opalys Fibre",
+      "location": "Rennes",
+      "period": "juin 2026 à août 2026",
+      "team": {
+        "collective": false,
+        "size": null,
+        "role": ""
+      },
+      "domain": "réseaux",
+      "tech": [
+        "VLAN",
+        "OSPF",
+        "Wireshark",
+        "Python"
+      ],
+      "context": "Opérateur régional de fibre, équipe d'exploitation de 7 personnes",
+      "achievements": [
+        "Migration de 14 commutateurs vers une nouvelle architecture VLAN sans coupure de service",
+        "Script Python d'audit de configuration : 300 équipements contrôlés en 4 minutes"
+      ],
+      "learned": "Préparer le retour arrière avant d'intervenir sur un réseau en production."
+    },
+    {
+      "id": "exp-2",
+      "kind": "project",
+      "title": "Réseau 5G privé de démonstration",
+      "organization": "ENSEA",
+      "location": "",
+      "period": "2026",
+      "team": {
+        "collective": true,
+        "size": 5,
+        "role": "Cœur de réseau et mesures"
+      },
+      "domain": "télécoms",
+      "tech": [
+        "Open5GS",
+        "srsRAN",
+        "Docker",
+        "Linux"
+      ],
+      "context": "Maquette pour les journées portes ouvertes",
+      "achievements": [
+        "Débit descendant de 85 Mbit/s mesuré sur la maquette",
+        "Procédure d'installation reprise par la promotion suivante"
+      ],
+      "learned": "Écrire la procédure pendant qu'on installe, pas après."
+    },
+    {
+      "id": "exp-3",
+      "kind": "project",
+      "title": "Détection d'intrusion sur un réseau de capteurs",
+      "organization": "Projet personnel",
+      "location": "",
+      "period": "2025 à 2026",
+      "team": {
+        "collective": false,
+        "size": null,
+        "role": ""
+      },
+      "domain": "cybersécurité",
+      "tech": [
+        "Python",
+        "Scapy",
+        "Suricata"
+      ],
+      "context": "Banc de 6 capteurs sur un réseau Wi-Fi isolé",
+      "achievements": [
+        "12 scénarios d'attaque rejoués, 10 détectés"
+      ],
+      "learned": ""
+    },
+    {
+      "id": "exp-4",
+      "kind": "associative",
+      "title": "Responsable du réseau du foyer étudiant",
+      "organization": "ENSEA",
+      "location": "",
+      "period": "2025 à 2026",
+      "team": {
+        "collective": false,
+        "size": null,
+        "role": ""
+      },
+      "domain": "vie associative",
+      "tech": [
+        "Linux"
+      ],
+      "context": "Réseau utilisé par 200 étudiants",
+      "achievements": [
+        "Pannes ramenées de 5 à 1 par mois après la refonte du câblage"
+      ],
+      "learned": ""
+    }
+  ],
+  "skills": [
+    {
+      "category": "Réseaux",
+      "items": [
+        "OSPF",
+        "BGP",
+        "VLAN",
+        "Wireshark"
+      ]
+    },
+    {
+      "category": "Télécoms",
+      "items": [
+        "Open5GS",
+        "srsRAN"
+      ]
+    },
+    {
+      "category": "Sécurité",
+      "items": [
+        "Suricata",
+        "Scapy"
+      ]
+    },
+    {
+      "category": "Systèmes",
+      "items": [
+        "Linux",
+        "Docker",
+        "Python",
+        "Bash"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "name": "Anglais",
+      "level": "C1"
+    },
+    {
+      "name": "Arabe",
+      "level": "courant"
+    }
+  ],
+  "awards": [],
+  "engagements": [],
+  "banned": [],
+  "lessons": [],
+  "preferences": {
+    "template": "moderne",
+    "language": "fr"
+  }
+}

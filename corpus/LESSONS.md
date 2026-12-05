@@ -1,14 +1,15 @@
 # Leçons de la promo
 
-3 leçons, dernière mise à jour le 2026-09-29.
+3 leçons, dernière mise à jour le 2026-12-05.
 
-## Embarqué et systèmes
+## Automatique et robotique
 
 ### Équipementier automobile, Ingénieur R&D perception IA pour véhicules autonomes (2026-02)
 
 - Ce qui manquait : Vision par ordinateur peu visible : détection, suivi et segmentation non détaillés ; C++ absent du CV ; ROS et ROS2 jamais mentionnés ; Fusion de capteurs décrite trop vaguement ; Rôle exact sur le SLAM non précisé
 - Ce qui était en trop : Note du baccalauréat ; Accroche vague du type « j'aime explorer de nouvelles approches » ; Expérience fintech placée en bonne position ; Projet multi-agents agricole hors sujet
 - Règle : Pour un poste de perception, placer en tête le projet de robotique en détaillant le travail sur la détection, le lidar et la caméra, citer C++ et ROS même à niveau intermédiaire, et retirer ce qui relève du web ou de la fintech.
+- Concerne : perception, vision par ordinateur, véhicule autonome, lidar, SLAM
 
 ## Toutes candidatures
 

@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-07",
+  "profileWarnings": [
+    "sans « ce que j'y ai appris »"
+  ],
+  "conditions": {
+    "start": "écart",
+    "duration": "écart",
+    "level": "ok"
+  },
+  "errors": [
+    "R2:hook",
+    "R5:hook",
+    "R8:bullets.exp-1.0",
+    "R6:bullets.exp-1.0",
+    "R8:skills",
+    "R10:paragraphs.0",
+    "R11:paragraphs",
+    "R17:conditions.start"
+  ],
+  "warnings": [
+    "R9:ownWords",
+    "R17:conditions.duration"
+  ],
+  "clean": [
+    "bullets.exp-1.1",
+    "bullets.exp-2.0",
+    "bullets.exp-3.0"
+  ]
+}

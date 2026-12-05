@@ -1,0 +1,113 @@
+{
+  "kind": "spontaneous",
+  "language": "fr",
+  "offerText": "",
+  "offer": {
+    "contract": "Stage"
+  },
+  "target": {
+    "activity": "Réseaux 5G privés pour les sites industriels",
+    "facts": []
+  },
+  "analysis": {
+    "company": "Kervalis",
+    "role": "Stage de fin d'études en réseaux 5G privés",
+    "contract": "stage",
+    "domain": "telecom",
+    "keywords": [
+      "5G privée",
+      "cœur de réseau",
+      "Linux"
+    ],
+    "requirements": [],
+    "selection": [],
+    "headline": "Stage de fin d'études, réseaux 5G privés",
+    "color": "#23377B"
+  },
+  "selection": [
+    "exp-1",
+    "exp-2",
+    "exp-3"
+  ],
+  "cvDraft": {
+    "headline": "Stage de fin d'études, réseaux 5G privés",
+    "hook": "Réseaux d'opérateur et maquette 5G privée : deux expériences que je souhaite mettre au service des sites industriels équipés par Kervalis.",
+    "bullets": {
+      "exp-1": [
+        "Migration de 14 commutateurs vers une nouvelle architecture VLAN sans coupure de service."
+      ],
+      "exp-2": [
+        "Participation à la maquette 5G privée, débit descendant de 85 Mbit/s mesuré."
+      ],
+      "exp-3": [
+        "12 scénarios d'attaque rejoués sur un banc de 6 capteurs, 10 détectés."
+      ]
+    },
+    "skills": [
+      {
+        "category": "Réseaux",
+        "items": [
+          "OSPF",
+          "BGP",
+          "VLAN",
+          "Wireshark"
+        ]
+      },
+      {
+        "category": "Télécoms",
+        "items": [
+          "Open5GS",
+          "srsRAN"
+        ]
+      }
+    ]
+  },
+  "letterDraft": {
+    "subject": "Candidature spontanée, stage de fin d'études en réseaux 5G privés",
+    "recipient": {
+      "civility": "",
+      "name": "",
+      "title": ""
+    },
+    "paragraphs": [
+      "Kervalis déploie des réseaux 5G privés sur des sites où une coupure arrête une chaîne entière.",
+      "Mon stage chez Opalys Fibre m'a appris à préparer le retour arrière avant chaque intervention : 14 commutateurs migrés sans coupure de service.",
+      "Je suis disponible dès février 2027 pour 6 mois."
+    ],
+    "closing": ""
+  },
+  "ownWords": [],
+  "motivation": "",
+  "color": "#23377B",
+  "template": "",
+  "extrasLimit": null,
+  "contacts": [
+    {
+      "name": "Inès ROCHE",
+      "title": "Responsable recrutement",
+      "relation": "recruteur",
+      "linkedin": "https://www.linkedin.com/search/results/people/?keywords=ines%20roche",
+      "source": "",
+      "email": "ines.roche@kervalis.example",
+      "emailStatus": "",
+      "emailSource": ""
+    }
+  ],
+  "messages": {
+    "emailSubject": "Candidature spontanée",
+    "emailBody": "Bonjour Madame,\n\nJe me permets de vous écrire pour un stage de fin d'études. N'hésitez pas à me contacter.\n\nYanis BENALI",
+    "linkedinNote": "Bonjour Madame Roche, je suis élève ingénieur en dernière année à l'ENSEA, spécialisé en réseaux et télécommunications, et je m'intéresse de très près aux réseaux 5G privés que Kervalis déploie sur les sites industriels. Je serais ravi d'échanger avec vous à ce sujet.",
+    "linkedinMessage": "",
+    "followUp": "",
+    "followUp2": "",
+    "thankYou": "",
+    "alumniNote": "",
+    "alumniMessage": ""
+  },
+  "state": {
+    "generatedAt": "",
+    "sentAt": "",
+    "followUps": [],
+    "status": ""
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-07",
+  "profileWarnings": [
+    "sans « ce que j'y ai appris »"
+  ],
+  "conditions": {
+    "contract": "ok"
+  },
+  "errors": [
+    "R15:messages.linkedinNote",
+    "R13:contacts.0"
+  ],
+  "warnings": [
+    "R9:ownWords",
+    "R10:target.facts",
+    "R16:messages.emailBody",
+    "R16:messages.emailSubject"
+  ],
+  "clean": [
+    "bullets.exp-1.0",
+    "bullets.exp-2.0",
+    "bullets.exp-3.0",
+    "paragraphs.1"
+  ]
+}

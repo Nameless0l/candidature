@@ -1,49 +1,105 @@
 {
-  "offerText": "Nexatek Robotics recrute un alternant en développement embarqué C++ sur STM32 pour ses robots logistiques. Début en septembre 2026, contrat de 12 mois.",
-  "offer": { "url": "https://www.exemple.fr/offres/nexatek-alternance", "source": "Site carrières", "publishedAt": "2026-10-01", "contract": "Alternance" },
+  "kind": "offer",
+  "language": "fr",
+  "offerText": "Nexatek Robotics conçoit des robots logistiques qui circulent en continu dans les entrepôts de ses clients. L'équipe logiciel embarqué (6 personnes) recrute un alternant ou une alternante en développement C++ sur STM32 et FreeRTOS. Début en septembre 2027, contrat d'apprentissage de 12 mois, rythme de 3 semaines en entreprise et 1 semaine à l'école. Niveau Bac+5. Poste basé à Cergy. Référence : NX-2027-014.",
+  "offer": {
+    "url": "https://carrieres.nexatek-robotics.example/offres/NX-2027-014",
+    "source": "Site carrières",
+    "publishedAt": "2026-11-20",
+    "contract": "Alternance",
+    "reference": "NX-2027-014",
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "conditions": {
+      "start": "2027-09",
+      "durationMonths": 12,
+      "contract": "Apprentissage",
+      "rhythm": "3 semaines en entreprise, 1 semaine à l'école",
+      "level": "Bac+5",
+      "location": "Cergy",
+      "nationality": "",
+      "clearance": "",
+      "deadline": "",
+      "confirmed": false
+    }
+  },
   "analysis": {
     "company": "Nexatek Robotics",
     "role": "Alternant développement embarqué",
     "contract": "alternance",
     "domain": "embedded",
-    "keywords": ["C++", "STM32", "FreeRTOS"],
-    "requirements": ["C"],
-    "selection": [{ "id": "exp-1", "reason": "Stage firmware" }, { "id": "exp-2", "reason": "Robot" }, { "id": "exp-3", "reason": "C++" }],
+    "keywords": ["C++", "STM32", "FreeRTOS", "temps réel"],
+    "requirements": ["C++", "Bac+5"],
+    "selection": [
+      { "id": "exp-1", "reason": "Stage firmware sur STM32 et FreeRTOS" },
+      { "id": "exp-2", "reason": "Robot et asservissement en C++" },
+      { "id": "exp-3", "reason": "C++ testé" }
+    ],
     "skills": [{ "category": "Langages", "items": ["C", "C++", "Python"] }],
-    "headline": "Alternance Ingénieur Développement Embarqué",
+    "headline": "Alternance Ingénieure Développement Embarqué",
     "color": "#002D72"
   },
   "selection": ["exp-1", "exp-2", "exp-3"],
   "cvDraft": {
-    "headline": "Alternance Ingénieur Développement Embarqué",
-    "hook": "Développement embarqué en C et C++ sur STM32 pour les robots logistiques de Nexatek Robotics, avec un portage temps réel mené en stage.",
+    "headline": "Alternance Ingénieure Développement Embarqué",
+    "hook": "Développement embarqué en C et C++ sur STM32 pour les robots logistiques de Nexatek Robotics, avec un portage temps réel mené en stage et l'habitude de mesurer avant de corriger.",
     "bullets": {
-      "exp-1": ["Portage du pilote de capteur inertiel vers FreeRTOS, latence ramenée de 12 ms à 3 ms.", "Correction d'une corruption mémoire isolée en 3 jours."],
-      "exp-2": ["J'ai participé à la régulation PID, avec un asservissement stable jusqu'à 1,2 m/s."],
-      "exp-3": ["Traitement de fichiers de 2 Go sous 50 Mo de mémoire, couverture de tests de 85 %."]
+      "exp-1": [
+        "Portage du pilote de capteur inertiel vers FreeRTOS, latence ramenée de 12 ms à 3 ms.",
+        "Corruption mémoire isolée en 3 jours par relecture des traces, puis documentée pour l'équipe."
+      ],
+      "exp-2": [
+        "Participation à la régulation PID au sein d'une équipe de 4, asservissement stable jusqu'à 1,2 m/s.",
+        "Empreinte mémoire réduite de 40 % en remplaçant les allocations dynamiques par des tampons statiques."
+      ],
+      "exp-3": [
+        "Analyse de fichiers de 2 Go sous 50 Mo de mémoire, couverture de tests de 85 % avec GoogleTest."
+      ]
     },
-    "skills": [{ "category": "Langages", "items": ["C", "C++", "Python"] }, { "category": "Outils", "items": ["Git", "CMake"] }]
-  },
-  "letterDraft": {
-    "subject": "Candidature en alternance : développement embarqué",
-    "paragraphs": [
-      "Les robots logistiques de Nexatek Robotics reposent sur du logiciel embarqué fiable, et c'est ce travail qui m'attire.",
-      "Pendant mon stage chez Nexatek, j'ai porté un pilote de capteur vers FreeRTOS et ramené la latence de 12 ms à 3 ms.",
-      "Au sein d'une équipe de 4 étudiants, j'ai participé à la régulation PID d'un robot suiveur de ligne, ce qui m'a appris à défendre une idée sans m'y accrocher.",
-      "Je suis disponible dès septembre 2026 pour 12 mois."
+    "skills": [
+      { "category": "Langages", "items": ["C", "C++", "Python"] },
+      { "category": "Embarqué", "items": ["STM32", "FreeRTOS", "I2C"] },
+      { "category": "Outils", "items": ["Git", "CMake", "GoogleTest"] }
     ]
   },
+  "letterDraft": {
+    "subject": "Candidature en alternance, développement embarqué (réf. NX-2027-014)",
+    "recipient": { "civility": "Madame", "name": "Claire DURAND", "title": "Chargée de recrutement" },
+    "paragraphs": [
+      "Un robot logistique qui s'arrête en plein entrepôt coûte plus cher qu'un retard de livraison : c'est tout un flux qui se fige. Cette exigence de fiabilité, au cœur des robots de Nexatek Robotics, me donne envie de rejoindre votre équipe de développement embarqué.",
+      "Pendant mon stage chez Tilia Instruments, j'ai porté le pilote d'un capteur inertiel vers FreeRTOS et ramené sa latence de 12 ms à 3 ms. J'y ai surtout appris à chercher une panne avec méthode : la corruption mémoire qui bloquait l'équipe a été isolée en 3 jours, en relisant les traces plutôt qu'en multipliant les essais.",
+      "Au sein d'une équipe de 4 étudiants, j'ai participé à la régulation PID d'un robot suiveur de ligne pour un concours inter-promotions. J'ai appris à défendre une idée sans m'y accrocher quand les mesures donnent raison à un coéquipier. Ce qui me plaît dans l'embarqué, c'est qu'un bug se voit : le robot dévie, et on ne peut pas tricher avec lui.",
+      "Vos robots circulent en continu chez vos clients : le logiciel embarqué n'y a pas droit à l'approximation, et c'est ce cadre que je cherche pour ma dernière année. Mon analyseur de trames CAN, couvert à 85 % par des tests, m'a donné le goût du code que l'on peut relire et vérifier.",
+      "Je suis disponible dès septembre 2027 pour 12 mois, au rythme de 3 semaines en entreprise et 1 semaine à l'école. J'apporterai à votre équipe de l'application dans les tests, de la curiosité pour le matériel, et l'habitude de dire tôt quand quelque chose ne marche pas."
+    ],
+    "closing": ""
+  },
+  "ownWords": [
+    "J'ai appris à défendre une idée sans m'y accrocher quand les mesures donnent raison à un coéquipier.",
+    "Ce qui me plaît dans l'embarqué, c'est qu'un bug se voit : le robot dévie, et on ne peut pas tricher avec lui."
+  ],
   "motivation": "",
   "color": "#002D72",
+  "template": "",
   "extrasLimit": null,
   "contacts": [
-    { "name": "Claire DURAND", "title": "Chargée de recrutement", "linkedin": "https://www.linkedin.com/in/exemple-claire", "email": "claire.durand@nexatek.fr", "emailStatus": "deduced", "source": "https://www.exemple.fr/presse" }
+    {
+      "name": "Claire DURAND",
+      "title": "Chargée de recrutement",
+      "relation": "recruteur",
+      "linkedin": "https://www.linkedin.com/in/claire-durand-exemple",
+      "email": "claire.durand@nexatek-robotics.example",
+      "emailStatus": "deduced",
+      "emailSource": "https://carrieres.nexatek-robotics.example/presse",
+      "source": "https://carrieres.nexatek-robotics.example/equipe"
+    }
   ],
   "messages": {
-    "emailSubject": "Candidature en alternance, développement embarqué",
-    "emailBody": "Bonjour Madame Durand,\n\nJe vous adresse ma candidature pour l'alternance en développement embarqué chez Nexatek Robotics. Mon stage chez Nexatek m'a permis de porter un pilote vers FreeRTOS, avec une latence ramenée de 12 ms à 3 ms.\n\nJe suis disponible dès septembre 2026 pour 12 mois. Vous trouverez mon CV et ma lettre en pièces jointes.\n\nBien cordialement,\nCamille MARTIN\n(+33) 6 00 00 00 00",
-    "linkedinNote": "Bonjour Claire, je candidate à l'alternance en développement embarqué chez Nexatek Robotics. Je serais ravie d'échanger avec vous.",
-    "linkedinMessage": "Merci pour la connexion. Je vous ai envoyé ma candidature pour l'alternance en développement embarqué ; mon stage firmware sur STM32 me semble proche du poste.",
-    "followUp": "Bonjour Madame Durand, je me permets de revenir vers vous au sujet de ma candidature en alternance chez Nexatek Robotics. Je reste disponible pour un échange."
-  }
+    "emailSubject": "Candidature, alternance développement embarqué, réf. NX-2027-014, Camille MARTIN",
+    "emailBody": "Bonjour Madame Durand,\n\nJe vous adresse ma candidature pour l'alternance en développement embarqué (réf. NX-2027-014) chez Nexatek Robotics, en contrat d'apprentissage de 12 mois à partir de septembre 2027, au rythme de 3 semaines en entreprise et 1 semaine à l'école.\n\nPendant mon stage chez Tilia Instruments, j'ai porté un pilote de capteur vers FreeRTOS et ramené sa latence de 12 ms à 3 ms.\n\nVous trouverez mon CV et ma lettre en pièces jointes.\n\nBien cordialement,\nCamille MARTIN\n(+33) 6 00 00 00 00",
+    "linkedinNote": "Bonjour Claire, je candidate à l'alternance en développement embarqué (réf. NX-2027-014) chez Nexatek Robotics. Je serais ravie d'échanger avec vous sur le poste.",
+    "linkedinMessage": "Merci d'avoir accepté ma demande. J'ai envoyé ma candidature pour l'alternance en développement embarqué (réf. NX-2027-014). Mon stage chez Tilia Instruments, sur un pilote de capteur porté vers FreeRTOS, me semble proche du poste. Seriez-vous d'accord pour un court échange ?",
+    "followUp": "Bonjour Madame Durand,\n\nJe reviens vers vous au sujet de ma candidature en alternance (réf. NX-2027-014), envoyée début décembre. Le poste m'intéresse toujours, et je peux vous montrer mon analyseur de trames CAN lors d'un échange, par téléphone ou en visioconférence.\n\nBien cordialement,\nCamille MARTIN"
+  },
+  "state": { "generatedAt": "", "sentAt": "", "followUps": [], "status": "" }
 }

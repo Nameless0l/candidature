@@ -1,6 +1,6 @@
 ---
 name: banc-essai-candidature
-description: Test bench for the Atelier Candidature project, a CV and cover letter assistant for ENSEA students. Use this skill whenever the user writes "lance le banc d'essai", "banc d'essai", "teste la skill candidature" or asks to run the candidature test bench, even with typos. It checks, on the user's own Claude account, that web search, the bundled Python scripts and PDF file creation all work, then prints a short report in French that the user copies and sends back.
+description: Test bench for the Candidature project, a CV and cover letter assistant for ENSEA students. Use this skill whenever the user writes "lance le banc d'essai", "banc d'essai", "teste la skill candidature" or asks to run the candidature test bench, even with typos. It checks, on the user's own Claude account, that web search, the bundled Python scripts and PDF file creation all work, then prints a short report in French that the user copies and sends back.
 ---
 
 # Banc d'essai Candidature

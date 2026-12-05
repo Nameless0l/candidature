@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { zipEntries } from "./zip.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const NAME = "atelier-candidature";
+const NAME = "candidature";
 const SKILL_DIR = join(ROOT, "skill", NAME);
 const LIB_DIR = join(ROOT, "lib");
 const FIXTURES = join(LIB_DIR, "test", "fixtures");
@@ -34,15 +34,15 @@ export function skillEntries() {
   return [
     ...walk(SKILL_DIR).map((path) => entry(`${NAME}/${posix(relative(SKILL_DIR, path))}`, path)),
     ...readdirSync(LIB_DIR).filter((name) => /\.m?js$/.test(name)).map((name) => entry(`${NAME}/scripts/${name}`, join(LIB_DIR, name))),
-    entry(`${NAME}/scripts/sample/profil.json`, join(FIXTURES, "profile.json")),
-    entry(`${NAME}/scripts/sample/brouillon.json`, join(FIXTURES, "brouillon.json"))
+    entry(`${NAME}/scripts/exemple/exemple-profil.json`, join(FIXTURES, "profile.json")),
+    entry(`${NAME}/scripts/exemple/exemple-brouillon.json`, join(FIXTURES, "brouillon.json"))
   ];
 }
 
 export function buildSkill(outDir = join(ROOT, "dist")) {
   const entries = skillEntries();
   mkdirSync(outDir, { recursive: true });
-  const file = join(outDir, `${NAME}-${skillVersion()}.zip`);
+  const file = join(outDir, `${NAME}.zip`);
   writeFileSync(file, zipEntries(entries));
   return { file, count: entries.length };
 }

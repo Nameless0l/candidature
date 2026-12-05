@@ -1,0 +1,763 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{babel,calc,positioning,arrows.meta,fit}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+
+\frenchsetup{og=«, fg=»}
+
+\definecolor{ac_blue}{RGB}{35, 55, 123}
+\definecolor{ac_ink}{RGB}{20, 33, 61}
+\definecolor{ac_grey}{RGB}{225, 225, 225}
+\definecolor{ac_orange}{RGB}{181, 84, 26}
+\definecolor{ac_pale}{RGB}{230, 236, 247}
+\definecolor{ac_side}{RGB}{243, 246, 251}
+\definecolor{ac_mute}{RGB}{90, 101, 120}
+\definecolor{ac_line}{RGB}{170, 178, 194}
+\definecolor{ac_bar}{RGB}{214, 219, 229}
+\definecolor{ac_dot}{RGB}{160, 167, 180}
+
+\usetheme{Boadilla}
+\usecolortheme{default}
+
+\setbeamercolor{normal text}{fg=ac_ink}
+\setbeamercolor{title}{fg=ac_blue}
+\setbeamercolor{subtitle}{fg=ac_ink}
+\setbeamercolor{author}{fg=ac_ink}
+\setbeamercolor{institute}{fg=ac_ink}
+\setbeamercolor{date}{fg=ac_ink}
+\setbeamercolor{frametitle}{fg=ac_blue}
+\setbeamercolor{structure}{fg=ac_blue}
+\setbeamercolor{itemize item}{fg=ac_blue}
+\setbeamercolor{enumerate item}{fg=ac_blue}
+\setbeamercolor{author in head/foot}{fg=white, bg=ac_ink}
+\setbeamercolor{title in head/foot}{fg=white, bg=ac_blue}
+\setbeamercolor{date in head/foot}{fg=ac_ink, bg=ac_grey}
+\setbeamerfont{title}{size=\Huge, series=\bfseries}
+\setbeamerfont{subtitle}{size=\large}
+\setbeamerfont{author}{size=\large}
+\setbeamerfont{institute}{size=\normalsize}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+\setbeamertemplate{blocks}[default]
+
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \hbox{%
+  \begin{beamercolorbox}[wd=.4\paperwidth,ht=2.5ex,dp=1ex,left]{author in head/foot}%
+    \hspace{1em}\insertshortauthor
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.4\paperwidth,ht=2.5ex,dp=1ex,center]{title in head/foot}%
+    \insertshorttitle
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.2\paperwidth,ht=2.5ex,dp=1ex,right]{date in head/foot}%
+    \footcount\hspace{1em}
+  \end{beamercolorbox}}%
+  \vskip0pt%
+}
+
+\setbeamertemplate{navigation symbols}{}
+
+\newcommand{\footcount}{\insertframenumber{} / \inserttotalframenumber}
+
+\tikzset{
+  item/.style={anchor=west, font=\footnotesize, text=ac_ink, inner sep=1.5pt},
+  btn/.style={draw=ac_line, line width=0.5pt, rounded corners=3pt, fill=white, font=\footnotesize, text=ac_ink, inner xsep=7pt, inner ysep=4pt},
+  btnprimary/.style={btn, draw=ac_blue, fill=ac_blue, text=white},
+  menu/.style={draw=ac_line, line width=0.5pt, rounded corners=3pt, fill=white, font=\footnotesize, text=ac_ink, inner xsep=8pt, inner ysep=5pt, minimum width=2.9cm},
+  chip/.style={draw=ac_line, line width=0.4pt, rounded corners=6pt, fill=white, font=\scriptsize\ttfamily, text=ac_ink, inner xsep=6pt, inner ysep=3pt},
+  bubbleuser/.style={rounded corners=5pt, fill=ac_pale, font=\scriptsize, text=ac_ink, align=left, inner sep=6pt},
+  bubbleclaude/.style={rounded corners=5pt, draw=ac_line, line width=0.4pt, fill=white, font=\scriptsize, text=ac_ink, align=left, inner sep=6pt},
+  etape/.style={draw=ac_blue, line width=0.7pt, rounded corners=3pt, fill=ac_pale, font=\footnotesize\bfseries, text=ac_ink, minimum width=2.15cm, minimum height=0.8cm, align=center},
+  flow/.style={draw=ac_mute, line width=0.7pt, -{Stealth[length=4.5pt]}},
+  clic/.style={draw=ac_orange, line width=1.1pt, rounded corners=3pt, inner sep=2.5pt},
+  cliclabel/.style={font=\footnotesize\bfseries, text=ac_orange, align=center, inner sep=2pt}
+}
+
+\newcommand{\bignum}[2]{%
+  \begin{tikzpicture}[baseline=(current bounding box.north)]
+    \node[line width=0pt, minimum width=3cm, minimum height=1.7cm, align=flush center, text width=4.2cm] {
+      \textcolor{ac_blue}{\Huge \textbf{#1\vphantom{/}}}\\[0.2cm]
+      \textcolor{ac_ink}{\small\strut #2}
+    };
+  \end{tikzpicture}%
+}
+
+\newcommand{\fenetre}[4][0]{%
+  \begin{scope}
+    \clip[rounded corners=4pt] (0,0) rectangle (#2,#3);
+    \fill[white] (0,0) rectangle (#2,#3);
+    \fill[ac_side] (0,0) rectangle (#1,#3);
+    \fill[ac_grey] (0,#3-0.5) rectangle (#2,#3);
+  \end{scope}
+  \draw[ac_line, line width=0.6pt, rounded corners=4pt] (0,0) rectangle (#2,#3);
+  \ifdim#1pt>0pt \draw[ac_line, line width=0.4pt] (#1,0) -- (#1,#3-0.5);\fi
+  \foreach \i in {0,1,2} {\fill[ac_dot] (0.3+0.22*\i,#3-0.25) circle (1.7pt);}
+  \node[anchor=west, rounded corners=5pt, fill=white, font=\scriptsize\ttfamily, text=ac_mute, inner xsep=6pt, inner ysep=1.6pt] at (1.15,#3-0.25) {#4};
+}
+
+\newcommand{\barre}[2]{\fill[ac_bar, rounded corners=1.5pt] #1 rectangle ++(#2,0.13);}
+
+\newcommand{\clic}[3]{%
+  \node[clic, fit=(#1)] (clic#1) {};
+  \node[cliclabel] (lab#1) at #2 {#3};
+  \draw[ac_orange, line width=0.9pt, -{Stealth[length=5pt]}, shorten >=1pt] (lab#1) -- (clic#1);
+}
+
+\newcommand{\pastille}[2]{\node[circle, fill=ac_orange, text=white, font=\scriptsize\bfseries, inner sep=0pt, minimum size=11pt] at #1 {#2};}
+
+\newcommand{\bascule}[3]{%
+  \node[rounded corners=4.3pt, fill=#2, minimum width=0.62cm, minimum height=0.31cm, inner sep=0pt] (#3) at #1 {};
+}
+
+\begin{document}
+
+\newcommand{\tuecris}[1]{%
+  \tikz[baseline=(t.base)]\node[rounded corners=4pt, fill=ac_pale, inner xsep=7pt, inner ysep=4pt, font=\small] (t)
+    {\textcolor{ac_blue}{\bfseries Tu écris :}\enspace « #1 »};%
+}
+\newcommand{\noteecran}{{\scriptsize\color{ac_mute} Illustration simplifiée de l'écran. Les noms des menus peuvent être
+  en français ou changer légèrement.}}
+\newcommand{\exemple}[1]{{\scriptsize\color{ac_mute} #1}}
+
+\title[Candidature]{Candidature}
+\subtitle{Le skill Claude pour tes candidatures : guide d'utilisation}
+\author[L. Mbassi Ewolo]{Loïc Mbassi Ewolo}
+\institute{Version 1.2.0, décembre 2026}
+\date{}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{L'idée en une minute}
+  \begin{itemize}\setlength\itemsep{0.9em}
+    \item Tu donnes ton CV \textbf{une seule fois}. Claude en tire ton profil et te pose
+          quelques questions pour le compléter.
+    \item Pour chaque offre, il écrit un CV et une lettre \textbf{à partir de ton profil
+          seulement}. Aucun chiffre, aucune compétence n'est inventé.
+    \item Un vérificateur relit chaque document avant de te le rendre.
+    \item Claude prépare, \textbf{tu envoies}. Il ne postule jamais à ta place.
+  \end{itemize}
+  \vspace{0.5cm}
+  \begin{columns}[T]
+    \column{0.33\textwidth}\begin{center}\bignum{8}{questions au plus pour créer ton profil}\end{center}
+    \column{0.33\textwidth}\begin{center}\bignum{1 page}{pour le CV, une page pour la lettre}\end{center}
+    \column{0.33\textwidth}\begin{center}\bignum{19}{contrôles avant de te rendre un document}\end{center}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Le parcours, en six étapes}
+  \begin{center}
+  \begin{tikzpicture}
+    \draw[draw=ac_ink, line width=0.8pt] (0,0) -- (12.5,0);
+    \foreach \x/\t/\d in {
+      0/1. Profil/{Ton CV devient ton profil.},
+      2.5/2. Offres/{Des offres réelles, encore ouvertes.},
+      5/3. Candidature/{Un CV et une lettre pour une offre.},
+      7.5/4. Contacts/{À qui écrire, et quoi lui écrire.},
+      10/5. Suivi/{Les dates de relance, sans rien oublier.},
+      12.5/6. Entretien/{Tes réponses, préparées.}} {
+      \fill[ac_blue] (\x,0) circle (2.6pt);
+      \node[above=4pt, font=\bfseries\small, text=ac_blue] at (\x,0) {\t};
+      \node[below=5pt, font=\footnotesize, text width=2.3cm, align=flush center] at (\x,0) {\d};
+    }
+  \end{tikzpicture}
+  \end{center}
+  \vspace{0.5cm}
+  \begin{itemize}\setlength\itemsep{0.6em}
+    \item L'étape 1 se fait une fois. Les étapes 3 à 5 se répètent pour chaque offre.
+    \item Tu peux t'arrêter quand tu veux : trois fichiers gardent ton travail.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Ce qu'il te faut}
+  \begin{itemize}\setlength\itemsep{1.1em}
+    \item Un compte \textbf{claude.ai}. Le compte gratuit suffit.
+    \item Le fichier \texttt{candidature.zip}, reçu avec ce guide. \textbf{Ne le décompresse pas.}
+    \item Ton CV actuel, en PDF ou en Word. Même ancien, même imparfait.
+    \item Un moment au calme : Claude va te poser quelques questions sur ton parcours.
+  \end{itemize}
+  \vspace{0.7cm}
+  {\footnotesize Ce guide montre le site claude.ai, sur ordinateur.}
+\end{frame}
+
+\begin{frame}{Installer 1/3 : ouvrir la page des skills}
+  \begin{columns}[T,onlytextwidth]
+    \column{9.3cm}
+      \begin{tikzpicture}
+        \fenetre[2.5]{9.1}{5.3}{claude.ai}
+        \node[item] (newchat) at (0.3,4.35) {New chat};
+        \node[item] (projects) at (0.3,3.85) {Projects};
+        \node[item, font=\footnotesize\bfseries] (plugins) at (0.3,3.35) {Plugins};
+        \barre{(0.35,2.65)}{1.6}
+        \barre{(0.35,2.3)}{1.2}
+        \barre{(0.35,1.95)}{1.5}
+        \draw[ac_line, line width=0.5pt, rounded corners=5pt] (3.4,1.7) rectangle (8.2,2.7);
+        \barre{(3.65,2.3)}{2.2}
+        \node[font=\footnotesize, text=ac_mute] at (3.75,1.95) {+};
+        \clic{plugins}{(5.6,4.2)}{Clique ici}
+      \end{tikzpicture}
+
+      \noteecran
+    \column{5.6cm}
+      \begin{enumerate}\setlength\itemsep{0.9em}
+        \item Ouvre \textbf{claude.ai} et connecte-toi.
+        \item Dans le menu de gauche, clique sur \textbf{Plugins}.
+        \item Ouvre la liste des \textbf{skills}.
+      \end{enumerate}
+      \vspace{0.5cm}
+      {\footnotesize Sur certains comptes, le menu s'appelle encore \textbf{Customize}.
+
+      \vspace{0.3em}
+      Raccourci : tape l'adresse \texttt{claude.ai/customize/skills}}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Installer 2/3 : importer le fichier zip}
+  \begin{columns}[T,onlytextwidth]
+    \column{9.3cm}
+      \begin{tikzpicture}
+        \fenetre{9.1}{5.3}{claude.ai/customize/skills}
+        \node[item, font=\small\bfseries] at (0.4,4.3) {Skills};
+        \node[btn] (plus) at (8.45,4.3) {+};
+        \draw[ac_line, line width=0.4pt, rounded corners=3pt] (0.4,3.15) rectangle (4.1,3.8);
+        \barre{(0.6,3.42)}{1.8}
+        \draw[ac_line, line width=0.4pt, rounded corners=3pt] (0.4,2.3) rectangle (4.1,2.95);
+        \barre{(0.6,2.57)}{2.3}
+        \node[menu] (create) at (7.2,3.4) {+ Create skill};
+        \node[menu] (upload) at (7.2,2.4) {Upload a skill};
+        \node[chip] (zip) at (6.4,1.0) {candidature.zip};
+        \draw[flow] (plus) -- (create.north -| plus);
+        \draw[flow] (create) -- (upload);
+        \draw[flow] (zip.north -| upload) -- (upload);
+        \pastille{($(plus.west)+(-0.28,0)$)}{1}
+        \pastille{($(create.west)+(-0.28,0)$)}{2}
+        \pastille{($(upload.west)+(-0.28,0)$)}{3}
+      \end{tikzpicture}
+
+      \noteecran
+    \column{5.6cm}
+      \begin{enumerate}\setlength\itemsep{0.9em}
+        \item Clique sur le bouton \textbf{+}.
+        \item Choisis \textbf{Create skill}.
+        \item Choisis \textbf{Upload a skill}, puis le fichier zip, sans le décompresser.
+      \end{enumerate}
+      \vspace{0.5cm}
+      {\footnotesize L'import est refusé ? Vérifie que tu as choisi le fichier .zip
+      lui-même, sans l'avoir décompressé.}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Installer 3/3 : vérifier un réglage}
+  \begin{columns}[T,onlytextwidth]
+    \column{9.3cm}
+      \begin{tikzpicture}
+        \fenetre[2.5]{9.1}{5.3}{claude.ai}
+        \node[item, font=\small\bfseries] at (0.3,4.35) {Settings};
+        \barre{(0.35,3.78)}{1.3}
+        \node[item, font=\footnotesize\bfseries] (cap) at (0.3,3.35) {Capabilities};
+        \barre{(0.35,2.8)}{1.5}
+        \barre{(0.35,2.4)}{1.1}
+        \node[item] (code) at (2.8,3.75) {Code execution and file creation};
+        \barre{(2.87,3.33)}{3.4}
+        \bascule{(8.35,3.75)}{ac_blue}{tog}
+        \fill[white] (8.505,3.75) circle (0.105);
+        \draw[ac_line, line width=0.3pt] (2.8,2.95) -- (8.8,2.95);
+        \barre{(2.87,2.5)}{2.6}
+        \barre{(2.87,2.18)}{3.7}
+        \bascule{(8.35,2.42)}{ac_bar}{togb}
+        \fill[white] (8.195,2.42) circle (0.105);
+        \draw[ac_line, line width=0.3pt] (2.8,1.8) -- (8.8,1.8);
+        \barre{(2.87,1.35)}{2.2}
+        \barre{(2.87,1.03)}{3.1}
+        \bascule{(8.35,1.27)}{ac_bar}{togc}
+        \fill[white] (8.195,1.27) circle (0.105);
+        \clic{tog}{(6.9,4.45)}{Activé}
+      \end{tikzpicture}
+
+      \noteecran
+    \column{5.6cm}
+      \begin{enumerate}\setlength\itemsep{0.9em}
+        \item Ouvre \textbf{Settings}, puis \textbf{Capabilities}.
+        \item Vérifie que \textbf{Code execution and file creation} est activé.
+      \end{enumerate}
+      \vspace{0.4cm}
+      {\footnotesize Dans la nouvelle présentation des réglages, la ligne s'appelle
+      \textbf{Create and edit files}.
+
+      \vspace{0.3em}
+      Elle est activée par défaut : le plus souvent, il n'y a rien à changer. Sans elle,
+      Claude ne peut ni lancer le skill ni fabriquer tes PDF.}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Un projet pour tout garder}
+  \begin{columns}[T,onlytextwidth]
+    \column{9.3cm}
+      \begin{tikzpicture}
+        \fenetre{9.1}{5.3}{claude.ai/projects}
+        \node[item, font=\small\bfseries] at (0.4,4.3) {Projects};
+        \node[btnprimary] (new) at (7.75,4.3) {New project};
+        \draw[ac_line, line width=0.5pt, rounded corners=4pt] (0.4,0.45) rectangle (8.7,3.65);
+        \node[item, font=\footnotesize\bfseries] at (0.65,3.25) {Candidatures};
+        \node[item, text=ac_mute, font=\scriptsize] at (0.65,2.8) {Fichiers du projet};
+        \node[chip, anchor=west] at (0.65,2.2) {profil.json};
+        \node[chip, anchor=west] at (0.65,1.6) {suivi.json};
+        \node[chip, anchor=west] at (0.65,1.0) {brouillon\_nexatek\_robotics.json};
+        \clic{new}{(4.4,4.3)}{Clique ici}
+      \end{tikzpicture}
+
+      \noteecran
+    \column{5.6cm}
+      \begin{enumerate}\setlength\itemsep{0.9em}
+        \item Crée un projet et nomme-le \textbf{Candidatures}.
+        \item Ouvre tes conversations de candidature \textbf{dans ce projet}.
+        \item Dépose-y tes fichiers : Claude les relit à chaque nouvelle conversation.
+      \end{enumerate}
+      \vspace{0.4cm}
+      {\footnotesize Compte gratuit : cinq projets au plus.}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Étape 1 : ton profil}
+  \begin{columns}[T,onlytextwidth]
+    \column{9.3cm}
+      \begin{tikzpicture}
+        \fenetre{9.1}{5.7}{claude.ai}
+        \node[bubbleuser, anchor=north east] (u) at (8.8,4.98) {Crée mon profil.};
+        \node[chip, anchor=east] (cv) at ($(u.west)+(-0.15,0)$) {cv.pdf};
+        \node[bubbleclaude, anchor=north west, text width=8.0cm] at (0.3,4.22) {
+          J'ai lu ton CV et construit ton profil. Avant de le figer, 5 questions courtes
+          (tu peux en sauter) :\\[3pt]
+          1. Ta disponibilité « septembre 2026 » est déjà passée : à partir de quand es-tu
+          disponible, et pour combien de mois ?\\
+          2. Quel est ton rythme d'alternance (par exemple 3 semaines en entreprise, 1 semaine
+          à l'école) et quelle sera ton année d'étude à la rentrée ?\\
+          3. Dans le robot suiveur de ligne, quelle était ta part personnelle dans l'équipe de 4 ?\\
+          4. Qu'est-ce que ton stage chez Tilia Instruments t'a appris que les cours ne t'avaient
+          pas appris ?\\
+          5. Donne-moi deux qualités, et pour chacune un moment où tu l'as montrée.};
+      \end{tikzpicture}
+
+      \exemple{Ça ressemble à ceci. Réponse obtenue pendant un essai, avec une étudiante fictive.}
+    \column{5.6cm}
+      \tuecris{Crée mon profil.}
+
+      \vspace{0.2cm}
+      {\footnotesize et tu joins ton CV.}
+      \vspace{0.4cm}
+      \begin{itemize}\setlength\itemsep{0.8em}
+        \item Claude pose \textbf{8 questions au plus}, en un seul message. Tu peux en sauter.
+        \item Réponds avec tes mots. Il n'ajoute rien que tu n'aies dit.
+        \item Un chiffre vaut mieux qu'un adjectif : « latence de 12~ms à 3~ms ».
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Ton fichier \texttt{profil.json}}
+  \begin{columns}[T,onlytextwidth]
+    \column{9.3cm}
+      \begin{tikzpicture}
+        \fenetre{9.1}{5.3}{claude.ai}
+        \node[bubbleclaude, anchor=north west, text width=3.9cm] (msg) at (0.3,4.55) {
+          Ajoute ce fichier dans les fichiers du projet « Candidatures », en remplaçant
+          l'ancien s'il existe. Je m'en servirai dans chaque conversation du projet.};
+        \draw[ac_line, line width=0.4pt, rounded corners=3pt] (0.3,1.35) rectangle (4.63,2.25);
+        \node[item, font=\footnotesize\ttfamily] at (0.45,1.8) {profil.json};
+        \node[btn] (dl) at (3.75,1.8) {Download};
+        \draw[ac_line, line width=0.5pt, rounded corners=4pt] (5.35,0.45) rectangle (8.8,4.55);
+        \node[item, font=\footnotesize\bfseries] at (5.55,4.15) {Candidatures};
+        \node[item, text=ac_mute, font=\scriptsize] at (5.55,3.65) {Fichiers du projet};
+        \node[btn] (add) at (8.4,3.65) {+};
+        \node[chip, anchor=west] (pf) at (5.55,2.9) {profil.json};
+        \draw[flow] (dl.east) -- (5.0,1.8) |- (pf.west);
+        \pastille{($(dl.north)+(0,0.3)$)}{1}
+        \pastille{($(add.north)+(0,0.3)$)}{2}
+      \end{tikzpicture}
+
+      \noteecran
+    \column{5.6cm}
+      \begin{enumerate}\setlength\itemsep{0.9em}
+        \item Télécharge \texttt{profil.json}.
+        \item Ajoute-le aux fichiers du projet \textbf{Candidatures}.
+        \item Ton parcours change ? Dis-le à Claude : il te rend un nouveau fichier, qui
+              remplace l'ancien.
+      \end{enumerate}
+      \vspace{0.4cm}
+      {\footnotesize Ce fichier est ta mémoire. Sans lui, Claude repart de zéro à chaque
+      conversation.}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Trois fichiers à garder}
+  \begin{center}
+  \begin{tikzpicture}
+    \foreach \x/\f/\t/\d in {
+      0/{profil.json}/{Qui tu es}/{Créé une fois. Claude te le rend à jour quand ton parcours change.},
+      5.1/{brouillon\_<entreprise>.json}/{Une candidature}/{Un fichier par entreprise, avec l'offre, les textes, les contacts et les messages.},
+      10.2/{suivi.json}/{Toutes tes candidatures}/{Les dates d'envoi, les statuts et les relances à faire.}} {
+      \draw[ac_line, line width=0.6pt, rounded corners=5pt] (\x,0) rectangle (\x+4.7,3.1);
+      \node[anchor=north west, font=\footnotesize\ttfamily\bfseries, text=ac_blue] at (\x+0.2,2.85) {\f};
+      \node[anchor=north west, font=\bfseries] at (\x+0.2,2.3) {\t};
+      \node[anchor=north west, font=\footnotesize, text width=4.1cm, align=left] at (\x+0.2,1.7) {\d};
+    }
+  \end{tikzpicture}
+  \end{center}
+  \vspace{0.3cm}
+  \begin{itemize}\setlength\itemsep{0.6em}
+    \item Chaque fois que Claude te rend un de ces fichiers, \textbf{remplace l'ancien} dans le projet.
+    \item Garde-les aussi sur ton ordinateur : tout ton travail est dedans.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Étape 2 : trouver des offres}
+  \begin{columns}[T,onlytextwidth]
+    \column{9.3cm}
+      \begin{tikzpicture}
+        \fenetre{9.1}{5.7}{claude.ai}
+        \node[bubbleuser, anchor=north east, text width=5.9cm] (u) at (8.8,4.98) {
+          Trouve-moi des offres de stage en systèmes embarqués en Île-de-France.};
+        \node[bubbleclaude, anchor=north west, text width=8.0cm] at (0.3,4.0) {
+          Décembre, c'est la pleine saison des stages : les offres se publient depuis octobre.\\[3pt]
+          Voici 6 offres encore ouvertes, les plus récentes d'abord :\\
+          1. Stage développement embarqué, Nexatek Robotics, Massy. Publiée il y a 9 jours,
+          avec son lien.\\
+          2. La suite de la liste, sur le même modèle.\\[3pt]
+          Laquelle veux-tu préparer ?};
+        \draw[ac_line, line width=0.5pt, rounded corners=5pt] (0.3,0.3) rectangle (8.8,1.05);
+        \node[font=\footnotesize, text=ac_mute] (plus) at (0.65,0.675) {+};
+        \node[chip, font=\scriptsize] (ws) at (1.95,0.675) {Web search};
+        \clic{ws}{(5.6,0.675)}{Active la recherche web}
+      \end{tikzpicture}
+
+      \exemple{Exemple fictif. Les repères de saison viennent du skill, les offres viennent du web.}
+    \column{5.6cm}
+      \tuecris{Trouve-moi des offres.}
+
+      \vspace{0.4cm}
+      \begin{itemize}\setlength\itemsep{0.8em}
+        \item Dis le contrat, le domaine et la région.
+        \item Active la recherche web : \textbf{+}, puis \textbf{Web search}.
+        \item Tu reçois \textbf{5 à 10 offres réelles}, avec leur lien et leur date.
+        \item APEC, Indeed, LinkedIn, JobTeaser, Glassdoor : Claude ne peut pas les lire.
+              Ouvre l'offre et colle son texte.
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Étape 3 : préparer une candidature}
+  \tuecris{Prépare ma candidature pour cette offre.}\quad
+  {\footnotesize puis tu colles le texte de l'offre, ou son lien.}
+
+  \vspace{0.3cm}
+  \begin{center}
+  \begin{tikzpicture}
+    \foreach \x/\t/\d [count=\i] in {
+      0/{L'offre}/{Claude la lit et relève ses conditions.},
+      2.5/{Les conditions}/{Dates, durée, contrat et lieu, comparés à ton profil.},
+      5/{Tes deux phrases}/{Pourquoi ce poste, ce que tu retiens d'une expérience.},
+      7.5/{CV et lettre}/{Écrits avec ton profil et tes phrases.},
+      10/{19 contrôles}/{Tant qu'une erreur reste, rien ne sort.},
+      12.5/{Tes fichiers}/{Deux PDF, deux fichiers .tex et un brouillon.}} {
+      \node[etape] (b\i) at (\x,0) {\t};
+      \node[below=0.5cm, font=\footnotesize, text width=2.25cm, align=flush center] at (\x,0) {\d};
+    }
+    \foreach \i/\j in {1/2,2/3,3/4,4/5,5/6} {\draw[flow] (b\i) -- (b\j);}
+  \end{tikzpicture}
+  \end{center}
+  \vspace{0.3cm}
+  {\footnotesize Une conversation par candidature, ouverte dans ton projet « Candidatures ».}
+\end{frame}
+
+\begin{frame}{Avant d'écrire : les conditions de l'offre}
+  \begin{columns}[T,onlytextwidth]
+    \column{9.3cm}
+      \begin{tikzpicture}
+        \fenetre{9.1}{5.7}{claude.ai}
+        \node[bubbleclaude, anchor=north west, text width=8.0cm] at (0.3,4.98) {
+          Il y a un écart qui bloque : l'offre commence en février 2027, ton profil dit juin 2027.
+          Elle dure aussi 6 mois, ton profil dit 3 mois. Je ne peux rien écrire avant ta décision.\\[3pt]
+          Tu peux :\\
+          1. être disponible aux dates de l'offre,\\
+          2. candidater avec tes dates,\\
+          3. corriger ton profil,\\
+          4. laisser cette offre.\\[3pt]
+          Peux-tu te rendre à Grenoble ?};
+        \node[bubbleuser, anchor=north east, text width=5.6cm] at (8.8,1.25) {
+          Je peux être là en février, pour 6 mois. Grenoble, je ne sais pas encore.};
+      \end{tikzpicture}
+
+      \exemple{Ça ressemble à ceci. Réponse obtenue pendant un essai, avec une étudiante fictive.}
+    \column{5.6cm}
+      \begin{itemize}\setlength\itemsep{0.9em}
+        \item Claude compare l'offre à ton profil \textbf{avant d'écrire} : début, durée,
+              contrat, niveau, lieu.
+        \item Un écart de dates \textbf{bloque} tant que tu n'as pas choisi.
+        \item Une condition que tu n'as pas confirmée n'est \textbf{jamais écrite} comme
+              remplie.
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Tes deux phrases}
+  \begin{columns}[T,onlytextwidth]
+    \column{9.3cm}
+      \begin{tikzpicture}
+        \fenetre{9.1}{4.9}{claude.ai}
+        \node[bubbleclaude, anchor=north west, text width=8.0cm] at (0.3,4.18) {
+          Avant que j'écrive, donne-moi deux phrases à toi, comme tu les dirais à l'oral :\\
+          1. pourquoi cette entreprise ou ce poste,\\
+          2. ce que tu retiens d'une des expériences choisies.\\
+          Je les reprendrai mot pour mot.};
+        \node[bubbleuser, anchor=north east, text width=6.9cm] at (8.8,2.2) {
+          1. Ce qui me plaît dans l'embarqué, c'est qu'un bug se voit : le robot dévie, et on ne
+          peut pas tricher avec lui.\\[3pt]
+          2. J'ai appris à défendre une idée sans m'y accrocher quand les mesures donnent raison
+          à un coéquipier.};
+      \end{tikzpicture}
+
+      \exemple{Ça ressemble à ceci. Les deux phrases sont celles de l'exemple fictif.}
+    \column{5.6cm}
+      \begin{itemize}\setlength\itemsep{0.9em}
+        \item Ces deux phrases entrent dans ta lettre \textbf{mot pour mot}. Claude ne
+              corrige que l'orthographe.
+        \item Le vérificateur refuse la lettre si l'une des deux manque.
+        \item Écris comme tu parles : c'est ce qui fait que la lettre te ressemble.
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Le résultat : un CV et une lettre}
+  \begin{columns}[T,onlytextwidth]
+    \column{9.3cm}
+      \begin{tikzpicture}
+        \node[draw=ac_line, line width=0.5pt, inner sep=0pt] (cv) at (0,0)
+          {\includegraphics[height=5.6cm]{images/cv-classique.pdf}};
+        \node[draw=ac_line, line width=0.5pt, inner sep=0pt, right=0.5cm of cv] (lm)
+          {\includegraphics[height=5.6cm]{images/lettre-classique.pdf}};
+      \end{tikzpicture}
+
+      \exemple{Exemple fictif : Camille Martin et Nexatek Robotics n'existent pas.}
+    \column{5.6cm}
+      \begin{itemize}\setlength\itemsep{0.9em}
+        \item Un CV d'\textbf{une page} et une lettre, en PDF.
+        \item Les deux fichiers \textbf{.tex} : tu peux les retoucher dans Overleaf.
+        \item Le \textbf{brouillon} de cette candidature, à ranger dans ton projet.
+        \item Relis tout avant d'envoyer : c'est toi qui signes.
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Trois mises en page}
+  \begin{center}
+  \begin{tikzpicture}
+    \foreach \x/\f/\t in {0/classique/Classique, 4.7/epure/Épuré, 9.4/moderne/Moderne} {
+      \node[draw=ac_line, line width=0.5pt, inner sep=0pt] (p) at (\x,0)
+        {\includegraphics[height=4.8cm]{images/cv-\f.pdf}};
+      \node[below=3pt of p, font=\small\bfseries, text=ac_blue, text height=1.8ex, text depth=0.4ex] {\t};
+    }
+  \end{tikzpicture}
+  \end{center}
+  \tuecris{Refais-le en moderne.}\quad
+  {\footnotesize Le contenu ne change pas. Claude garde ton choix dans ton profil.}
+\end{frame}
+
+\begin{frame}{Ce que le vérificateur refuse}
+  \vspace{0.2cm}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.1cm}@{\hspace{0.9cm}}>{\raggedright\arraybackslash}p{7.1cm}@{}}
+    \textcolor{ac_blue}{\textbf{Ce qui est faux ou inventé}}
+      & \textcolor{ac_blue}{\textbf{Ce qui dessert ta candidature}} \\ \addlinespace[0.6em]
+    Un chiffre absent de ton profil et de l'offre.
+      & Les tirets longs et les mots creux : « passionné », « motivé », « dynamique ». \\ \addlinespace[0.6em]
+    Une technologie ou un nom propre absent de ton profil.
+      & « Disponible dès » sans « Je suis ». \\ \addlinespace[0.6em]
+    Un projet d'équipe présenté comme un travail fait seul.
+      & Une lettre de plus de 330 mots, une puce de plus de 230 caractères. \\ \addlinespace[0.6em]
+    Un contact sans source.
+      & Un écart de dates avec l'offre, une offre fermée ou trop ancienne. \\
+  \end{tabular}
+  \vspace{0.7cm}
+
+  {\footnotesize Une erreur bloque : Claude corrige et relance le contrôle, deux fois au plus, puis il te
+  dit ce qui reste. Si le vérificateur refuse un fait vrai, c'est qu'il manque à ton profil : ajoute-le.}
+\end{frame}
+
+\begin{frame}{Étape 4 : contacts et messages}
+  \begin{columns}[T,onlytextwidth]
+    \column{9.3cm}
+      \begin{tikzpicture}
+        \fenetre{9.1}{5.7}{claude.ai}
+        \node[bubbleclaude, anchor=north west, text width=8.0cm] at (0.3,4.98) {
+          J'ai trouvé deux personnes chez Orbiway Systems, sur la page équipe du site carrières :\\[3pt]
+          1. Sophie LAMBERT, chargée de recrutement et relations écoles.\\
+          2. Thomas GIRAUD, responsable de l'équipe Logiciel Embarqué. Pas de profil LinkedIn
+          publié sur cette page : je ne peux pas te donner de lien.\\[3pt]
+          Adresse mail : recrutement@orbiway-systems.example, publiée sur la même page (adresse
+          générique de l'équipe recrutement, pas une adresse personnelle).};
+        \node[draw=ac_line, line width=0.4pt, fill=ac_side, rounded corners=3pt, anchor=north west,
+              text width=7.7cm, font=\scriptsize\ttfamily, align=left, inner sep=5pt] at (0.45,1.88) {
+          Bonjour Madame Lambert, je candidate à l'alternance Logiciel Embarqué (OW-ALT-2027-03)
+          chez Orbiway Systems : un pilote sous FreeRTOS, latence de 12 ms à 3 ms. Puis-je vous
+          écrire ?};
+        \node[font=\scriptsize, text=ac_mute, anchor=north east] at (8.65,0.6) {Note LinkedIn : 181 caractères sur 200};
+      \end{tikzpicture}
+
+      \exemple{Ça ressemble à ceci. Extraits d'un essai : l'entreprise et les personnes sont fictives.}
+    \column{5.8cm}
+      \tuecris{Trouve-moi un contact.}
+
+      \vspace{0.4cm}
+      \begin{itemize}\setlength\itemsep{0.8em}
+        \item Une ou deux personnes, \textbf{chacune avec sa source}. Sans source, Claude ne
+              cite personne.
+        \item Une adresse devinée porte la mention « à vérifier ».
+        \item Un mail de 120 mots au plus, une note LinkedIn de 200 caractères au plus.
+        \item \textbf{Claude prépare, tu envoies.}
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Étape 5 : le suivi}
+  \tuecris{C'est envoyé.}\quad\tuecris{Où en sont mes candidatures ?}
+
+  \vspace{0.3cm}
+  \begin{center}
+  \begin{tikzpicture}
+    \draw[draw=ac_ink, line width=0.8pt] (0,0) -- (11.4,0);
+    \foreach \x/\t/\d in {
+      0/Jour J/{Tu envoies, puis tu le dis à Claude. Il note la date.},
+      3.8/10 jours après/{Première relance. 14 jours pour un grand groupe ou une candidature spontanée.},
+      7.6/10 jours après/{Seconde et dernière relance. Jamais de troisième.},
+      11.4/10 jours après/{Toujours rien : la candidature est classée « Sans réponse ».}} {
+      \fill[ac_blue] (\x,0) circle (2.6pt);
+      \node[above=4pt, font=\bfseries, text=ac_blue] at (\x,0) {\t};
+      \node[below=5pt, font=\footnotesize, text width=3.4cm, align=flush center] at (\x,0) {\d};
+    }
+  \end{tikzpicture}
+  \end{center}
+  \vspace{0.2cm}
+  \begin{itemize}\setlength\itemsep{0.4em}
+    \item Les dates tombent toujours un jour ouvré. Claude écrit la relance, tu l'envoies.
+    \item Reviens une fois par semaine avec ton fichier \texttt{suivi.json}.
+    \item Tu tiens un tableau ? Claude te donne la ligne à coller.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Étape 6 : l'entretien, et après un refus}
+  \begin{columns}[T,onlytextwidth]
+    \column{7.3cm}
+      \textcolor{ac_blue}{\textbf{\strut Avant un entretien}}
+
+      \vspace{0.25cm}
+      \tuecris{J'ai un entretien chez Kervalis.}
+
+      \vspace{0.3cm}
+      \begin{itemize}\setlength\itemsep{0.6em}
+        \item Tes expériences, prêtes à raconter : la situation, ton rôle, ce que tu as fait,
+              le résultat, ce que tu en retiens.
+        \item Les questions probables, et celles que tu peux poser.
+        \item Ce que l'offre demande et que ton profil ne montre pas. Claude te demande
+              comment tu comptes l'apprendre : il ne l'invente pas.
+      \end{itemize}
+    \column{7.3cm}
+      \textcolor{ac_blue}{\textbf{\strut Après un refus}}
+
+      \vspace{0.25cm}
+      \tuecris{J'ai eu un refus de Kervalis.}
+
+      \vspace{0.3cm}
+      \begin{itemize}\setlength\itemsep{0.6em}
+        \item Claude te demande ce que tu sais du motif.
+        \item Il en tire une règle, notée dans ton profil.
+        \item Cette règle sert aux candidatures suivantes du même domaine.
+        \item Un entretien obtenu compte aussi : Claude note ce qui a marché.
+      \end{itemize}
+  \end{columns}
+  \vspace{0.4cm}
+
+  {\footnotesize Dans les deux cas, joins le brouillon de la candidature : Claude repart de ce qui a été envoyé.}
+\end{frame}
+
+\begin{frame}{Compte gratuit : les bons réflexes}
+  \begin{itemize}\setlength\itemsep{1em}
+    \item \textbf{Colle le texte de l'offre} plutôt que son lien : lire une page web consomme
+          ton quota.
+    \item \textbf{Une conversation par candidature.} Une conversation très longue coûte de
+          plus en plus cher.
+    \item La limite revient au bout de \textbf{cinq heures}. Il existe aussi une limite par
+          semaine.
+    \item \textbf{Range tes trois fichiers dans le projet} après chaque étape : si tu dois
+          t'arrêter, rien n'est perdu.
+    \item Les modèles du compte gratuit, Sonnet et Haiku, suffisent.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Ce que le skill ne fait pas}
+  \begin{itemize}\setlength\itemsep{1em}
+    \item Il \textbf{n'envoie rien} : ni candidature, ni mail, ni message LinkedIn.
+    \item Il \textbf{n'invente rien} : pas de chiffre, pas de compétence, pas de contact que tu
+          n'as pas donnés ou qu'il n'a pas lus.
+    \item Il ne se connecte à \textbf{aucun de tes comptes}.
+    \item Il ne promet pas de réponse. Il t'évite les erreurs qui font écarter un dossier.
+    \item Il ne remplace pas ta relecture : c'est toi qui signes.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Aide-mémoire : quoi écrire}
+  \small
+  \begin{tabular}{@{}>{\leavevmode\raggedright\arraybackslash\color{ac_blue}\bfseries}p{4.4cm}@{\hspace{0.5cm}}>{\raggedright\arraybackslash}p{10cm}@{}}
+    Créer ton profil & « Crée mon profil. » et tu joins ton CV \\ \addlinespace[0.3em]
+    Mettre ton profil à jour & « Ajoute ce stage à mon profil. » \\ \addlinespace[0.3em]
+    Trouver des offres & « Trouve-moi des offres de stage en électronique à Lyon. » \\ \addlinespace[0.3em]
+    Candidater à une offre & « Prépare ma candidature pour cette offre. » et tu colles l'offre \\ \addlinespace[0.3em]
+    Candidater sans offre & « Je veux envoyer une candidature spontanée à Kervalis. » \\ \addlinespace[0.3em]
+    Trouver à qui écrire & « Trouve-moi un contact et prépare les messages. » \\ \addlinespace[0.3em]
+    Changer de mise en page & « Refais-le en moderne. » \\ \addlinespace[0.3em]
+    Enregistrer un envoi & « C'est envoyé. » \\ \addlinespace[0.3em]
+    Faire le point & « Où en sont mes candidatures ? » \\ \addlinespace[0.3em]
+    Préparer un entretien & « J'ai un entretien chez Kervalis. » \\ \addlinespace[0.3em]
+    Tirer parti d'un refus & « J'ai eu un refus de Kervalis. » \\
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Si ça bloque}
+  \small
+  \begin{tabular}{@{}>{\leavevmode\raggedright\arraybackslash\color{ac_blue}\bfseries}p{4.9cm}@{\hspace{0.5cm}}>{\raggedright\arraybackslash}p{9.5cm}@{}}
+    Claude n'utilise pas le skill & Tape \texttt{/} dans la zone de message et choisis
+      \texttt{candidature}. \\ \addlinespace[0.55em]
+    L'import du zip est refusé & Choisis le fichier .zip lui-même, sans le décompresser. Si ton
+      ordinateur l'a ouvert tout seul, redemande le fichier. \\ \addlinespace[0.55em]
+    Pas de PDF & Vérifie le réglage de la diapositive 7. Puis écris « diagnostic » :
+      Claude te dit ce qui manque. \\ \addlinespace[0.55em]
+    Du texte à la place des PDF & La compilation n'a pas pu se faire. Colle chaque texte dans un
+      document, sans changer un mot, et exporte-le en PDF. \\ \addlinespace[0.55em]
+    Claude a oublié ton profil & Vérifie que \texttt{profil.json} est dans les fichiers du projet,
+      ou joins-le à ton message. \\ \addlinespace[0.55em]
+    Limite d'utilisation atteinte & Attends son retour, puis reprends avec ton brouillon :
+      rien n'est perdu. \\ \addlinespace[0.55em]
+    Toujours bloqué & Écris à la personne qui t'a partagé le skill, avec le message d'erreur. \\
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{À toi de jouer}
+  \vspace{0.3cm}
+  \begin{columns}[T]
+    \column{0.33\textwidth}\begin{center}\bignum{1}{Installe le skill et crée ton projet « Candidatures »}\end{center}
+    \column{0.33\textwidth}\begin{center}\bignum{2}{Écris « Crée mon profil. » et joins ton CV}\end{center}
+    \column{0.33\textwidth}\begin{center}\bignum{3}{Colle une offre et prépare ta première candidature}\end{center}
+  \end{columns}
+  \vspace{1cm}
+  \begin{center}
+    Une question, une idée, un bug ? Dis-le à la personne qui t'a partagé le skill.
+  \end{center}
+\end{frame}
+
+\end{document}

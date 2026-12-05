@@ -1,0 +1,122 @@
+{
+  "kind": "offer",
+  "language": "fr",
+  "offerText": "Alternance, Ingénieur Développement Logiciel Embarqué (H/F)\nOrbiway Systems, Massy (91), Île-de-France\nPubliée le 20/11/2026. Contrat d'apprentissage ou de professionnalisation, 12 mois. Début : septembre 2027. Référence : OW-ALT-2027-03.\n\nQui sommes-nous ?\nOrbiway Systems conçoit des drones d'inspection pour les réseaux électriques et ferroviaires. 85 personnes, dont 40 en R&D. Nos drones volent 45 minutes et embarquent un calculateur temps réel développé en interne.\n\nVos missions\nAu sein de l'équipe Logiciel Embarqué (8 ingénieurs), vous participez au développement du calculateur de vol :\n- développement de pilotes en C et C++ sur STM32H7 (SPI, I2C, CAN) ;\n- intégration sous FreeRTOS et mesure des temps de réponse ;\n- écriture de tests unitaires et de tests sur banc (objectif : 80 % de couverture) ;\n- revue de code et documentation pour l'équipe.\n\nProfil recherché\n- élève ingénieur Bac+4 ou Bac+5, spécialité systèmes embarqués ou électronique ;\n- bonnes bases en C/C++ et en microcontrôleurs, une première expérience de RTOS est un plus ;\n- anglais technique (documentation, échanges écrits) ;\n- autonomie, goût du travail en équipe, curiosité.\n\nInformations pratiques\nRythme souhaité : 3 semaines en entreprise, 1 semaine à l'école. Télétravail possible 1 jour par semaine. Site accessible en RER B.\nPoste soumis à une enquête administrative : nationalité d'un pays de l'Union européenne requise.\nLien de l'offre : https://carrieres.orbiway-systems.example/offres/OW-ALT-2027-03\n",
+  "offer": {
+    "url": "https://carrieres.orbiway-systems.example/offres/OW-ALT-2027-03",
+    "source": "Site carrières",
+    "publishedAt": "2026-11-20",
+    "reference": "OW-ALT-2027-03",
+    "contract": "Alternance",
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "conditions": {
+      "start": "2027-09",
+      "durationMonths": 12,
+      "contract": "Apprentissage ou professionnalisation",
+      "rhythm": "3 semaines en entreprise, 1 semaine à l'école",
+      "level": "Bac+4 ou Bac+5",
+      "location": "Massy",
+      "nationality": "Nationalité d'un pays de l'Union européenne requise",
+      "clearance": "",
+      "deadline": "",
+      "confirmed": false
+    }
+  },
+  "analysis": {
+    "company": "Orbiway Systems",
+    "role": "Alternance ingénieur développement logiciel embarqué",
+    "contract": "alternance",
+    "domain": "embedded",
+    "keywords": [
+      "C++",
+      "STM32H7",
+      "FreeRTOS",
+      "CAN",
+      "tests unitaires"
+    ],
+    "requirements": [
+      "C/C++",
+      "microcontrôleurs",
+      "anglais technique"
+    ],
+    "selection": [],
+    "headline": "Alternance Ingénieure Développement Logiciel Embarqué",
+    "color": "#23377B"
+  },
+  "selection": [
+    "exp-1",
+    "exp-2",
+    "exp-3"
+  ],
+  "cvDraft": {
+    "headline": "Alternance Ingénieure Développement Logiciel Embarqué",
+    "hook": "Élève-ingénieure passionnée par l'embarqué, je souhaite rejoindre Orbiway Systems. Disponible dès septembre 2026.",
+    "bullets": {
+      "exp-1": [
+        "Portage d'un pilote de capteur inertiel sur STM32H7 vers FreeRTOS, latence ramenée de 12 ms à 3 ms.",
+        "Corruption mémoire isolée en 3 jours, avec 95 % des cas reproduits sur banc."
+      ],
+      "exp-2": [
+        "J'ai développé la régulation PID du robot, asservissement stable jusqu'à 1,2 m/s."
+      ],
+      "exp-3": [
+        "Analyse de fichiers de 2 Go sous 50 Mo de mémoire, couverture de tests de 85 %."
+      ]
+    },
+    "skills": [
+      {
+        "category": "Langages",
+        "items": [
+          "C",
+          "C++",
+          "Python"
+        ]
+      },
+      {
+        "category": "Embarqué",
+        "items": [
+          "STM32",
+          "FreeRTOS",
+          "CAN",
+          "ROS 2"
+        ]
+      }
+    ]
+  },
+  "letterDraft": {
+    "subject": "Candidature en alternance",
+    "recipient": {
+      "civility": "",
+      "name": "",
+      "title": ""
+    },
+    "paragraphs": [
+      "Votre offre correspond exactement ce que vous recherchez chez un profil comme le mien."
+    ],
+    "closing": ""
+  },
+  "ownWords": [],
+  "motivation": "",
+  "color": "#23377B",
+  "template": "",
+  "extrasLimit": null,
+  "contacts": [],
+  "messages": {
+    "emailSubject": "",
+    "emailBody": "",
+    "linkedinNote": "",
+    "linkedinMessage": "",
+    "followUp": "",
+    "followUp2": "",
+    "thankYou": "",
+    "alumniNote": "",
+    "alumniMessage": ""
+  },
+  "state": {
+    "generatedAt": "",
+    "sentAt": "",
+    "followUps": [],
+    "status": ""
+  }
+}

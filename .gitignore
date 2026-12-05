@@ -8,3 +8,6 @@
 .claude/settings.local.json
 bench/dist/
 dist/
+!docs/guide/*.pdf
+docs/guide/build/
+docs/guide/images/

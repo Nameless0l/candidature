@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-07",
+  "profileWarnings": [
+    "est passée",
+    "rythme d'alternance est absent",
+    "Aucune qualité humaine"
+  ],
+  "conditions": {
+    "availability": "écart",
+    "start": "écart",
+    "rhythm": "à confirmer",
+    "nationality": "à confirmer"
+  },
+  "errors": [
+    "R2:hook",
+    "R4:hook",
+    "R5:hook",
+    "R8:bullets.exp-1.0",
+    "R7:bullets.exp-1.1",
+    "R6:bullets.exp-2.0",
+    "R8:skills",
+    "R3:paragraphs.0",
+    "R10:paragraphs.0",
+    "R11:paragraphs",
+    "R17:conditions.start"
+  ],
+  "warnings": [
+    "R9:ownWords",
+    "R17:conditions.availability",
+    "R17:conditions.nationality"
+  ],
+  "clean": [
+    "bullets.exp-3.0"
+  ]
+}

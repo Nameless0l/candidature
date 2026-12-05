@@ -1,0 +1,114 @@
+{
+  "kind": "offer",
+  "language": "en",
+  "offerText": "FPGA Design Intern (6 months), Lumetrix Photonics, Grenoble\nPosted on 28 November 2026. Reference: LX-INT-0412. Apply before 15 January 2027.\n\nAbout us\nLumetrix Photonics builds high-speed optical transceivers for data centres. Our digital team (11 engineers) designs the FPGA logic that drives and monitors each module.\n\nYour internship\nFrom February 2027, for 6 months, you will join the digital team to:\n- write and simulate VHDL or SystemVerilog blocks for a 10 Gbit/s serial interface;\n- build a UVM test bench and run it in continuous integration;\n- bring the design up on a Xilinx evaluation board with Vivado;\n- document your work in English.\n\nYour profile\n- engineering student in the final or penultimate year (Bac+4 or Bac+5), electronics or embedded systems;\n- a first FPGA project in VHDL or SystemVerilog;\n- Python scripting is a plus;\n- working English: the team is international and documents everything in English.\n\nPlease send a CV and a cover letter in English.\nOffer page: https://careers.lumetrix-photonics.example/jobs/LX-INT-0412\n",
+  "offer": {
+    "url": "https://careers.lumetrix-photonics.example/jobs/LX-INT-0412",
+    "source": "Site carrières",
+    "publishedAt": "2026-11-28",
+    "reference": "LX-INT-0412",
+    "contract": "Stage",
+    "status": "open",
+    "checkedAt": "2026-12-07",
+    "conditions": {
+      "start": "2027-02",
+      "durationMonths": 6,
+      "contract": "Internship",
+      "rhythm": "",
+      "level": "Bac+4 or Bac+5",
+      "location": "Grenoble",
+      "nationality": "",
+      "clearance": "",
+      "deadline": "2027-01-15",
+      "confirmed": false
+    }
+  },
+  "analysis": {
+    "company": "Lumetrix Photonics",
+    "role": "FPGA Design Intern",
+    "contract": "stage",
+    "domain": "electronics",
+    "keywords": [
+      "FPGA",
+      "VHDL",
+      "SystemVerilog",
+      "UVM",
+      "Vivado"
+    ],
+    "requirements": [
+      "FPGA project",
+      "working English"
+    ],
+    "selection": [],
+    "headline": "FPGA Design Internship",
+    "color": "#23377B"
+  },
+  "selection": [
+    "exp-1",
+    "exp-2",
+    "exp-3"
+  ],
+  "cvDraft": {
+    "headline": "FPGA Design Internship",
+    "hook": "Passionate and hard-working engineering student, I would like to join Lumetrix Photonics. Available from June 2027.",
+    "bullets": {
+      "exp-1": [
+        "I developed a UART transceiver in SystemVerilog, validated at 115200 baud on a Basys 3 board.",
+        "Wrote a 12-scenario test bench in simulation."
+      ],
+      "exp-2": [
+        "Routed a 2-layer board in KiCad, distortion measured under 1 % at 5 W."
+      ],
+      "exp-3": [
+        "Kept a yearly budget of 3000 euros and funded 2 exhibitions."
+      ]
+    },
+    "skills": [
+      {
+        "category": "Digital design",
+        "items": [
+          "VHDL",
+          "Vivado",
+          "ModelSim",
+          "UVM"
+        ]
+      }
+    ]
+  },
+  "letterDraft": {
+    "subject": "Application for the FPGA Design Internship (ref. LX-INT-0412)",
+    "recipient": {
+      "civility": "",
+      "name": "",
+      "title": ""
+    },
+    "paragraphs": [
+      "I am writing to express my interest in your internship.",
+      "My UART project taught me to simulate first."
+    ],
+    "closing": ""
+  },
+  "ownWords": [],
+  "motivation": "",
+  "color": "#23377B",
+  "template": "",
+  "extrasLimit": null,
+  "contacts": [],
+  "messages": {
+    "emailSubject": "",
+    "emailBody": "",
+    "linkedinNote": "",
+    "linkedinMessage": "",
+    "followUp": "",
+    "followUp2": "",
+    "thankYou": "",
+    "alumniNote": "",
+    "alumniMessage": ""
+  },
+  "state": {
+    "generatedAt": "",
+    "sentAt": "",
+    "followUps": [],
+    "status": ""
+  }
+}

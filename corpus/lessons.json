@@ -1,7 +1,8 @@
 [
   {
     "id": "2026-02-perception-vehicule-autonome",
-    "domain": "embedded",
+    "domain": "robotics",
+    "scope": "perception, vision par ordinateur, véhicule autonome, lidar, SLAM",
     "company": "Équipementier automobile",
     "role": "Ingénieur R&D perception IA pour véhicules autonomes",
     "contract": "stage",

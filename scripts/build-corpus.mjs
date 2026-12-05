@@ -45,7 +45,9 @@ export function renderLessonsMarkdown(lessons, meta) {
       lines.push(`### ${lesson.company}, ${lesson.role} (${lesson.date})`, "");
       if (lesson.missing.length) lines.push(`- Ce qui manquait : ${lesson.missing.join(" ; ")}`);
       if (lesson.superfluous.length) lines.push(`- Ce qui était en trop : ${lesson.superfluous.join(" ; ")}`);
-      lines.push(`- Règle : ${lesson.rule}`, "");
+      lines.push(`- Règle : ${lesson.rule}`);
+      if (lesson.scope?.trim()) lines.push(`- Concerne : ${lesson.scope.trim()}`);
+      lines.push("");
     }
   }
   return lines.join("\n");
