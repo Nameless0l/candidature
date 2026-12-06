@@ -2,7 +2,7 @@
 
 <p align="center">
   <b>A Claude skill that turns a student's CV and a job offer into a one-page CV and cover letter that say nothing false.</b><br>
-  Internships and apprenticeships in France, in French or in English. It runs inside claude.ai: nothing to install.
+  Internships and apprenticeships, in French or in English. It runs inside claude.ai: nothing to install.
 </p>
 
 <p align="center">
@@ -83,7 +83,7 @@ Each folder holds the conversation turn by turn, what the checker refused, the c
 3. In the settings, turn on **Code execution and file creation**, and web search.
 4. Create a project called « Candidatures ». In it, write « Crée mon profil » and attach your CV.
 
-The illustrated guide for students, in French, is [docs/guide/guide-candidature.pdf](docs/guide/guide-candidature.pdf) (also attached to each release). To share the skill with a classmate, send them the two files: `candidature.zip` and the guide.
+The illustrated guide, in French, is [docs/guide/guide-candidature.pdf](docs/guide/guide-candidature.pdf) (also attached to each release). To share the skill with a classmate, send them the two files: `candidature.zip` and the guide.
 
 Three files live in the project and carry your work from one conversation to the next: `profil.json` (who you are), `brouillon_<company>.json` (one application) and `suivi.json` (all applications sent). When Claude gives you a new version of one of them, replace the old one in the project.
 

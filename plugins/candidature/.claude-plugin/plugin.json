@@ -2,7 +2,7 @@
   "name": "candidature",
   "displayName": "Candidature",
   "version": "1.2.1",
-  "description": "Job applications for students in France: a one-page CV and cover letter built with LaTeX and checked so that no number, tool or name is invented, plus offers, contacts, messages, follow-ups and interviews.",
+  "description": "Job applications: a one-page CV and cover letter built with LaTeX and checked so that no number, tool or name is invented, plus offers, contacts, messages, follow-ups and interviews.",
   "author": {
     "name": "Nameless0l",
     "url": "https://github.com/Nameless0l"

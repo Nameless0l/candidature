@@ -8,7 +8,7 @@
     {
       "name": "candidature",
       "source": "./plugins/candidature",
-      "description": "Job applications for students in France: one-page CV and cover letter, checked facts, offers, contacts, messages, follow-ups and interviews."
+      "description": "Job applications: one-page CV and cover letter, checked facts, offers, contacts, messages, follow-ups and interviews."
     }
   ]
 }

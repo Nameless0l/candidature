@@ -1,7 +1,7 @@
 {
   "name": "candidature",
   "version": "1.2.1",
-  "description": "A Claude skill that helps engineering students in France apply for internships and apprenticeships: one-page CV and cover letter, checked facts, contacts, follow-ups, interviews.",
+  "description": "A Claude skill that helps you apply for internships and apprenticeships: one-page CV and cover letter, checked facts, contacts, follow-ups, interviews.",
   "private": true,
   "license": "MIT",
   "type": "module",

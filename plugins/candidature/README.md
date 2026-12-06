@@ -1,6 +1,6 @@
 # Candidature
 
-A Claude skill for students in France who apply for internships (stage) and apprenticeships (alternance). It speaks French to the student and writes the documents in French, or in English when the offer or the student asks for it.
+A Claude skill for anyone who applies for internships (stage) and apprenticeships (alternance). It speaks French and writes the documents in French, or in English when the offer or the user asks for it.
 
 From the student's CV and an offer, Claude writes a one-page CV and a one-page cover letter. Before any PDF is built, a checker refuses every number, technology or proper noun that comes neither from the student's profile nor from the offer, and the offer's conditions (start date, duration, contract, rhythm, place, clearance, deadline) are compared with the student's situation.
 
@@ -26,7 +26,7 @@ From the student's CV and an offer, Claude writes a one-page CV and a one-page c
 
 ## More
 
-The source, an illustrated guide for students in French and three worked examples are at https://github.com/Nameless0l/candidature.
+The source, an illustrated guide in French and three worked examples are at https://github.com/Nameless0l/candidature.
 
 ## License
 

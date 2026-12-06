@@ -2,7 +2,7 @@
 
 <p align="center">
   <b>Un skill Claude qui transforme ton CV et une offre en un CV et une lettre d'une page, sans rien inventer.</b><br>
-  Stages et alternances en France, en français ou en anglais. Tout se passe dans claude.ai : rien à installer.
+  Stages et alternances, en français ou en anglais. Tout se passe dans claude.ai : rien à installer.
 </p>
 
 <p align="center">
@@ -116,7 +116,7 @@ lib/test/               les tests, dont la compilation LaTeX quand un moteur TeX
 essais/                 trois étudiants fictifs, chacun avec un piège, rejoués avant chaque version
 examples/               les sorties de ces rejeux, régénérées par npm run examples
 corpus/                 les leçons tirées de vrais refus, anonymisées, servies par domaine
-docs/guide/             le guide de l'étudiant (Beamer)
+docs/guide/             le guide illustré (Beamer)
 legacy/                 la première version, sans skill : consignes et modèles LaTeX pour Overleaf
 ```
 
