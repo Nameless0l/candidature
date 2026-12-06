@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 2,
+  "meta": { "createdAt": "2026-12-01T08:00:00.000Z", "updatedAt": "2026-12-01T08:00:00.000Z", "lastExportAt": "" },
+  "identity": {
+    "fullName": "Camille MARTIN",
+    "email": "camille.martin@etudiant.example",
+    "phone": "(+33) 6 00 00 00 00",
+    "city": "Cergy, France",
+    "links": [{ "kind": "github", "url": "https://github.com/camille-martin-exemple", "label": "github.com/camille-martin-exemple" }],
+    "headline": "Élève ingénieure en systèmes embarqués",
+    "workRight": ""
+  },
+  "availability": {
+    "contract": "alternance",
+    "display": "Je suis disponible dès septembre 2027 pour 12 mois",
+    "start": "2027-09",
+    "durationMonths": 12,
+    "rhythm": "3 semaines en entreprise, 1 semaine à l'école",
+    "level": "Bac+5, dernière année du cycle ingénieur",
+    "mobility": "Île-de-France"
+  },
+  "summary": "Développement embarqué en C et C++, du pilote de capteur à l'asservissement, avec le goût de mesurer avant de corriger.",
+  "qualities": [
+    { "name": "Ténacité", "proof": "Corruption mémoire isolée en 3 jours pendant mon stage, en relisant les traces plutôt qu'en multipliant les essais." },
+    { "name": "Écoute", "proof": "Dans l'équipe du robot, j'ai abandonné mon réglage quand les mesures ont donné raison à un coéquipier." }
+  ],
+  "voice": [
+    "Ce qui me plaît dans l'embarqué, c'est qu'un bug se voit : le robot dévie, et on ne peut pas tricher avec lui."
+  ],
+  "education": [
+    { "id": "edu-1", "school": "ENSEA", "degree": "Cycle ingénieur, systèmes embarqués", "period": "2025 à 2028", "details": "Dernière année en alternance" }
+  ],
+  "experiences": [
+    {
+      "id": "exp-1", "kind": "work", "title": "Stage développeur firmware", "organization": "Tilia Instruments", "location": "Massy",
+      "period": "juin 2026 à août 2026", "team": { "collective": false, "size": null, "role": "" },
+      "domain": "embarqué", "tech": ["C", "STM32", "FreeRTOS", "I2C"], "context": "Capteurs industriels, équipe firmware de 5 personnes",
+      "achievements": ["Portage du pilote de capteur inertiel vers FreeRTOS, latence ramenée de 12 ms à 3 ms", "Correction d'une corruption mémoire isolée en 3 jours"],
+      "learned": "Chercher une panne avec méthode : relire les traces avant de toucher au code."
+    },
+    {
+      "id": "exp-2", "kind": "project", "title": "Robot suiveur de ligne", "organization": "ENSEA", "location": "",
+      "period": "2026", "team": { "collective": true, "size": 4, "role": "Régulation PID" },
+      "domain": "robotique", "tech": ["C++", "PID"], "context": "Concours inter-promotions, 14 équipes",
+      "achievements": ["Asservissement stable jusqu'à 1,2 m/s", "Empreinte mémoire réduite de 40 % en remplaçant les allocations dynamiques par des tampons statiques"],
+      "learned": "Défendre une idée sans m'y accrocher quand les mesures donnent raison à un coéquipier."
+    },
+    {
+      "id": "exp-3", "kind": "project", "title": "Analyseur de trames CAN", "organization": "Projet personnel", "location": "",
+      "period": "2025 à 2026", "team": { "collective": false, "size": null, "role": "" },
+      "domain": "automobile", "tech": ["C++", "CMake", "GoogleTest"], "context": "Outil libre publié sur GitHub",
+      "achievements": ["Fichiers de 2 Go traités sous 50 Mo de mémoire", "Couverture de tests de 85 %"],
+      "learned": "Écrire du code que quelqu'un d'autre peut relire et vérifier."
+    },
+    {
+      "id": "exp-4", "kind": "work", "title": "Serveuse", "organization": "Brasserie du Port", "location": "Cergy",
+      "period": "été 2024", "team": { "collective": false, "size": null, "role": "" },
+      "domain": "restauration", "tech": [], "context": "Emploi d'été, salle de 80 couverts",
+      "achievements": ["Service de 80 couverts par soir"],
+      "learned": "Garder mon calme quand tout arrive en même temps."
+    }
+  ],
+  "skills": [
+    { "category": "Langages", "items": ["C", "C++", "Python"] },
+    { "category": "Outils", "items": ["Git", "CMake", "Docker"] }
+  ],
+  "languages": [{ "name": "Anglais", "level": "C1" }],
+  "awards": [{ "title": "Deuxième place, concours robotique", "period": "2026", "details": "14 équipes" }],
+  "engagements": [{ "title": "Responsable technique du club robotique", "period": "2026", "details": "12 membres" }],
+  "banned": ["note du bac"],
+  "lessons": [],
+  "preferences": { "template": "classique", "language": "fr" }
+}

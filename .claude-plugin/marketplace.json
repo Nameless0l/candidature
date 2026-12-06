@@ -1,0 +1,14 @@
+{
+  "name": "nameless0l",
+  "description": "Claude plugins by Nameless0l",
+  "owner": {
+    "name": "Nameless0l"
+  },
+  "plugins": [
+    {
+      "name": "candidature",
+      "source": "./plugins/candidature",
+      "description": "Job applications for students in France: one-page CV and cover letter, checked facts, offers, contacts, messages, follow-ups and interviews."
+    }
+  ]
+}

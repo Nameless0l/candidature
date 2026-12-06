@@ -1,0 +1,25 @@
+{
+  "name": "candidature",
+  "displayName": "Candidature",
+  "version": "1.2.1",
+  "description": "Job applications for students in France: a one-page CV and cover letter built with LaTeX and checked so that no number, tool or name is invented, plus offers, contacts, messages, follow-ups and interviews.",
+  "author": {
+    "name": "Nameless0l",
+    "url": "https://github.com/Nameless0l"
+  },
+  "homepage": "https://github.com/Nameless0l/candidature",
+  "repository": "https://github.com/Nameless0l/candidature",
+  "license": "MIT",
+  "keywords": [
+    "job-application",
+    "cv",
+    "cover-letter",
+    "internship",
+    "apprenticeship",
+    "france",
+    "latex"
+  ],
+  "documentationUrl": "https://github.com/Nameless0l/candidature#readme",
+  "supportUrl": "https://github.com/Nameless0l/candidature/issues",
+  "icon": "./.claude-plugin/icon.png"
+}

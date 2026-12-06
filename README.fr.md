@@ -80,6 +80,14 @@ Le guide illustré, pas à pas, est [docs/guide/guide-candidature.pdf](docs/guid
 
 Trois fichiers vivent dans le projet et gardent ton travail d'une conversation à l'autre : `profil.json` (qui tu es), `brouillon_<entreprise>.json` (une candidature) et `suivi.json` (toutes tes candidatures envoyées). Quand Claude te rend une nouvelle version de l'un d'eux, remplace l'ancienne dans le projet.
 
+Dans Claude Code, installe-le comme plugin, avec Node 22 ou plus récent et une distribution TeX (TeX Live ou MiKTeX) pour les PDF :
+
+```
+/plugin install candidature --marketplace Nameless0l/candidature
+```
+
+Le plugin est dans [plugins/candidature/](plugins/candidature/), prêt à être soumis à l'annuaire de plugins d'Anthropic.
+
 ## Ce qu'on peut lui demander
 
 - « Crée mon profil » (avec ton CV), « Ajoute mon nouveau stage à mon profil »
@@ -121,6 +129,7 @@ Node 22 ou plus récent. Une distribution TeX (MiKTeX ou TeX Live) pour les test
 ```
 npm test            # les tests
 npm run skill       # fabrique dist/candidature.zip
+npm run plugin      # copie le skill dans plugins/candidature/
 npm run examples    # régénère les PDF et les aperçus de examples/
 npm run guide       # régénère docs/guide/guide-candidature.pdf
 npm run corpus      # régénère le module des leçons après une modification de corpus/lessons.json

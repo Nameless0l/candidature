@@ -87,6 +87,14 @@ The illustrated guide for students, in French, is [docs/guide/guide-candidature.
 
 Three files live in the project and carry your work from one conversation to the next: `profil.json` (who you are), `brouillon_<company>.json` (one application) and `suivi.json` (all applications sent). When Claude gives you a new version of one of them, replace the old one in the project.
 
+In Claude Code, install it as a plugin, with Node 22 or newer and a TeX distribution (TeX Live or MiKTeX) for the PDFs:
+
+```
+/plugin install candidature --marketplace Nameless0l/candidature
+```
+
+The plugin lives in [plugins/candidature/](plugins/candidature/), ready to submit to Anthropic's plugin directory.
+
 ## What you can say
 
 The skill speaks French to the student. Typical messages:
@@ -128,6 +136,7 @@ Node 22 or newer. A TeX distribution (MiKTeX or TeX Live) for the PDF tests, whi
 ```
 npm test            # unit tests
 npm run skill       # builds dist/candidature.zip
+npm run plugin      # copies the skill into plugins/candidature/
 npm run examples    # rebuilds the PDFs and previews in examples/
 npm run guide       # rebuilds docs/guide/guide-candidature.pdf
 npm run corpus      # regenerates the lessons module after editing corpus/lessons.json

@@ -30,11 +30,12 @@ House rules, most of them enforced by tests:
 - What a student reads is in French, with every accent. Code, comments, commit messages and repository documents are in English.
 - Fictional people only: `.example` domains and phone numbers like (+33) 6 00 00 00 00.
 - A change in `skill/candidature/` that changes behaviour comes with a test, and with a line in [CHANGELOG.md](CHANGELOG.md).
+- After any change in `skill/candidature/` or `lib/`, run `npm run plugin` and commit `plugins/candidature/`: a test fails while the plugin copy is stale.
 - When an example's draft or the layouts change, run `npm run examples` and commit the new PDFs and previews.
 
 ## Releasing
 
 1. `npm test`, then the three replays on each model students use.
 2. Bump `metadata.version` in `skill/candidature/SKILL.md` and `version` in `package.json`, and complete `CHANGELOG.md`.
-3. `npm run skill` and `npm run guide`.
+3. `npm run skill`, `npm run plugin` and `npm run guide`.
 4. Create the release with `dist/candidature.zip` and `docs/guide/guide-candidature.pdf` attached.

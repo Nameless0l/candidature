@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The skill is also a Claude plugin, in `plugins/candidature/`, ready to submit to Anthropic's plugin directory: manifest, icon, a README that says what the plugin runs and sends, and the MIT license. `npm run plugin` copies the skill and its scripts into it, and a test fails while the copy is stale or breaks a rule of the directory (file names, sizes, README length).
+- The repository is a plugin marketplace for Claude Code: `/plugin install candidature --marketplace Nameless0l/candidature`.
+
 ## 1.2.1 (2026-12-05)
 
 The repository is public.

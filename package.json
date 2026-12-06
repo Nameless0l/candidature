@@ -16,6 +16,7 @@
     "test": "node --test",
     "corpus": "node scripts/build-corpus.mjs",
     "skill": "node scripts/build-skill.mjs",
+    "plugin": "node scripts/build-plugin.mjs",
     "guide": "node scripts/build-guide.mjs",
     "examples": "node scripts/build-examples.mjs"
   }
