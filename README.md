@@ -93,7 +93,7 @@ In Claude Code, install it as a plugin, with Node 22 or newer and a TeX distribu
 /plugin install candidature --marketplace Nameless0l/candidature
 ```
 
-The plugin lives in [plugins/candidature/](plugins/candidature/), ready to submit to Anthropic's plugin directory.
+The plugin lives in [plugins/candidature/](plugins/candidature/). Anthropic's plugin directory accepts scripts only from verified organizations, so the plugin is installed from this repository.
 
 ## What you can say
 

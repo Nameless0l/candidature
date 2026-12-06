@@ -86,7 +86,7 @@ Dans Claude Code, installe-le comme plugin, avec Node 22 ou plus récent et une 
 /plugin install candidature --marketplace Nameless0l/candidature
 ```
 
-Le plugin est dans [plugins/candidature/](plugins/candidature/), prêt à être soumis à l'annuaire de plugins d'Anthropic.
+Le plugin est dans [plugins/candidature/](plugins/candidature/). L'annuaire de plugins d'Anthropic n'accepte les scripts que des organisations vérifiées : le plugin s'installe donc depuis ce dépôt.
 
 ## Ce qu'on peut lui demander
 
